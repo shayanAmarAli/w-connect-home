@@ -214,7 +214,7 @@ function Stars() {
   return (
     <span className="flex text-gold" role="img" aria-label="Rated 5 out of 5">
       {[0, 1, 2, 3, 4].map((i) => (
-        <StarIcon key={i} size={14} />
+        <StarIcon key={i} size={13} />
       ))}
     </span>
   );
@@ -229,14 +229,15 @@ export function TestimonialsFaq() {
           <p className="text-[13px] text-body">Real stories. Real satisfaction.</p>
           <ul className="mt-6 grid gap-5 md:grid-cols-3">
             {TESTIMONIALS.map((t) => (
-              <li key={t.name} className="flex flex-col justify-between gap-4 rounded-2xl border border-line bg-white p-4 shadow-soft">
+              <li key={t.name} className="flex flex-col justify-between gap-4 rounded-2xl border border-line bg-white p-4 shadow-soft xl:p-3">
                 <blockquote className="flex gap-2 text-xs leading-[19px] text-body">
                   <FormatQuoteIcon size={22} className="shrink-0 rotate-180 text-brand" />
                   <p>&ldquo;{t.quote}&rdquo;</p>
                 </blockquote>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="flex items-center gap-2.5">
-                    <Image src={t.photo} alt="" width={36} height={36} className="size-9 rounded-full object-cover" />
+                {/* Stars sit beside the name where the card is wide enough (phones, xl), below it on narrow tablet cards. */}
+                <div className="flex items-center justify-between gap-2 md:flex-col md:items-start xl:flex-row xl:items-center">
+                  <span className="flex items-center gap-2">
+                    <Image src={t.photo} alt="" width={72} height={72} className="size-9 rounded-full object-cover" />
                     <span>
                       <span className="block font-heading text-xs font-bold whitespace-nowrap text-ink">{t.name}</span>
                       <span className="block text-[11px] text-muted">{t.city}</span>

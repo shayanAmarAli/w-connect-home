@@ -59,7 +59,7 @@ export function AdvocateCarousel({ advocates }: { advocates: Advocate[] }) {
           {advocates.map((a) => (
             <li key={a.name} className="w-[267px] shrink-0 snap-start xl:w-[calc((100%-48px)/4)]">
               <Link href="/find-a-lawyer" className="flex h-full gap-4 rounded-2xl border border-line bg-white p-2.5 shadow-soft hover:shadow-card">
-                <Image src={a.photo} alt={a.name} width={87} height={111} className="h-[111px] w-[87px] shrink-0 rounded-lg object-cover" />
+                <Image src={a.photo} alt={a.name} width={174} height={222} quality={75} className="h-[111px] w-[87px] shrink-0 rounded-lg object-cover object-top" />
                 <span className="flex min-w-0 flex-col gap-1 py-1">
                   <span className="font-heading text-sm font-bold text-ink">{a.name}</span>
                   <span className="text-xs text-muted">{a.area}</span>
