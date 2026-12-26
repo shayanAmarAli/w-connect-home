@@ -32,9 +32,9 @@ public/images/                  logos and photos
   page, i.e. ×1.5). There is no design file, so values are close but not exact.
 - **Fonts and logos** come from the Wakeel Connect site: Inter (body), Manrope (headings), the colour logo and the
   white logo for the footer. The mockup's own logo is different; the Wakeel Connect logo is used on purpose.
-- **Photos** (hero, advocates, client avatars, verification illustration, courthouse, skyline, Tax & FBR icon) are
-  cropped from the mockup, so they are low resolution and look soft on high-density screens. Replace them with the
-  original files when available, keeping the same file names.
+- **Photos:** the advocate and client portraits are generated full-resolution images. The hero, courthouse, skyline
+  and Tax & FBR icon are cropped from the mockup, so they are low resolution; replace them with originals when
+  available, keeping the same file names. The verification illustration is drawn in code from the site's icons.
 - **Icons** are Material Symbols Rounded (Apache-2.0) and Simple Icons 13.21.0 (CC0), with paths copied verbatim.
 
 ## Placeholders to replace

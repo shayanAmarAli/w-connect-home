@@ -7,6 +7,7 @@ import {
   ArrowForwardIcon,
   BalanceIcon,
   BoltIcon,
+  CheckIcon,
   CalendarMonthIcon,
   ExpandMoreIcon,
   FormatQuoteIcon,
@@ -169,28 +170,60 @@ export function WhyChoose() {
 }
 
 const CHECKS = ["Identity Verification", "Professional Credentials", "Client Reviews", "Regulatory Compliance"];
+const LINES = ["w-full", "w-4/5", "w-11/12", "w-3/5"];
 
-export function Verification() {
+// Checklist-and-shield illustration drawn with the site's own icons (crisp at any size), replacing the mockup crop.
+function VerificationArt() {
   return (
-    <section aria-labelledby="verification-title" className="relative overflow-hidden bg-linear-to-r from-[#f3f3f3] via-white to-mint-strong">
-      <div className="relative mx-auto grid max-w-[1160px] items-center gap-8 px-5 py-10 md:grid-cols-[357px_1fr] lg:grid-cols-[357px_1fr_260px] lg:py-12">
-        <Image src="/images/verification.jpg" alt="Checklist and shield with scales of justice" width={357} height={175} className="mx-auto mix-blend-multiply [mask-image:linear-gradient(to_right,black_70%,transparent)]" />
-        <div className="flex flex-col items-start">
-          <h2 id="verification-title" className="font-heading text-xl font-extrabold text-navy sm:text-[22px]">Advocate Verification Process</h2>
-          <p className="text-[15px] text-body">Your trust is our priority</p>
-          <p className="mt-3 max-w-[400px] text-xs leading-[18px] text-muted">Every lawyer on WakeelConnect goes through a strict verification process for your peace of mind.</p>
-          <Link href="/about" className="mt-5 inline-flex items-center gap-2 rounded-full border-[1.5px] border-brand bg-white px-5 py-2 font-heading text-[13px] font-bold text-brand hover:bg-mint">
-            Learn More <ArrowForwardIcon size={16} />
-          </Link>
-        </div>
-        <ul className="flex flex-col gap-4 md:col-span-2 lg:col-span-1">
-          {CHECKS.map((c) => (
-            <li key={c} className="flex items-center gap-3 text-[13px] text-ink">
-              <TaskAltIcon size={20} className="shrink-0 text-brand" />
-              {c}
+    <div aria-hidden className="relative mx-auto h-[210px] w-[260px]">
+      <BalanceIcon size={170} className="absolute bottom-0 -left-3 text-brand/10" />
+      <div className="absolute top-5 right-7 w-[168px] rotate-[-4deg] rounded-2xl border border-line bg-white px-4 pt-7 pb-5 shadow-card">
+        <span className="absolute -top-3 left-1/2 h-6 w-16 -translate-x-1/2 rounded-lg bg-brand shadow-soft" />
+        <span className="absolute -top-[18px] left-1/2 size-3 -translate-x-1/2 rounded-full border-[3px] border-brand bg-white" />
+        <ul className="flex flex-col gap-3">
+          {LINES.map((w) => (
+            <li key={w} className="flex items-center gap-2.5">
+              <span className="flex size-5 shrink-0 items-center justify-center rounded-md bg-mint text-brand">
+                <CheckIcon size={15} />
+              </span>
+              <span className={`h-2 rounded-full bg-mint-strong ${w}`} />
             </li>
           ))}
         </ul>
+      </div>
+      <span className="absolute right-0 bottom-1 flex size-[76px] items-center justify-center rounded-full bg-brand text-white shadow-card ring-8 ring-white">
+        <VerifiedUserIcon size={40} />
+      </span>
+    </div>
+  );
+}
+
+export function Verification() {
+  return (
+    <section aria-labelledby="verification-title" className="bg-white py-12 lg:py-16">
+      <div className="mx-auto max-w-[1160px] px-5">
+        <div className="relative grid items-center gap-10 overflow-hidden rounded-3xl bg-band p-6 sm:p-10 lg:grid-cols-[260px_1fr] xl:grid-cols-[260px_1fr_300px] xl:gap-12">
+          <div aria-hidden className="pointer-events-none absolute -top-24 -right-24 size-72 rounded-full bg-mint" />
+          <VerificationArt />
+          <div className="relative flex flex-col items-start">
+            <h2 id="verification-title" className="font-heading text-2xl font-extrabold tracking-[-0.01em] text-navy sm:text-[25px]">Advocate Verification Process</h2>
+            <p className="mt-1 text-[15px] text-body">Your trust is our priority</p>
+            <p className="mt-3 max-w-[440px] text-[13px] leading-5 text-muted">Every lawyer on WakeelConnect goes through a strict verification process for your peace of mind.</p>
+            <Link href="/about" className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand px-6 py-2.5 font-heading text-sm font-bold text-white shadow-soft hover:bg-brand-deep">
+              Learn More <ArrowForwardIcon size={18} />
+            </Link>
+          </div>
+          <ul className="relative grid gap-3 sm:grid-cols-2 lg:col-span-2 xl:col-span-1 xl:grid-cols-1">
+            {CHECKS.map((c) => (
+              <li key={c} className="flex items-center gap-3 rounded-2xl border border-line bg-white px-4 py-3 shadow-soft">
+                <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-mint text-brand">
+                  <TaskAltIcon size={18} />
+                </span>
+                <span className="font-heading text-[13px] font-semibold text-ink">{c}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );
