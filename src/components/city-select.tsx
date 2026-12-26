@@ -46,7 +46,7 @@ export function CitySelect({ cities, name }: { cities: readonly string[]; name: 
         aria-controls="city-listbox"
         onClick={() => setOpen((o) => !o)}
         onKeyDown={onKey}
-        className="flex w-full items-center justify-between gap-2 text-left"
+        className="-m-1 flex w-[calc(100%+8px)] items-center justify-between gap-2 rounded-lg p-1 text-left outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
       >
         <span className="min-w-0">
           <span className="block font-heading text-[13px] font-bold text-ink">Select City</span>

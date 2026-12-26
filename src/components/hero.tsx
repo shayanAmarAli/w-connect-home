@@ -6,8 +6,9 @@ import { ArrowForwardIcon, GavelIcon, LocationOnIcon, SearchIcon } from "./icons
 const CITIES = ["Lahore", "Karachi", "Islamabad", "Rawalpindi"];
 
 export function Hero() {
+  // No overflow-hidden on this section: the city list must be able to drop over the section below.
   return (
-    <section className="relative overflow-hidden bg-linear-to-b from-[#f4f9fd] to-white">
+    <section className="relative bg-linear-to-b from-[#f4f9fd] to-white">
       <div className="relative mx-auto max-w-[1160px] px-5 pt-10 pb-14 lg:min-h-[360px] lg:pt-12 lg:pb-16">
         <div className="relative z-10 max-w-[663px]">
           <h1 className="font-heading font-extrabold tracking-[-0.02em]">
