@@ -7,7 +7,8 @@ import { ArrowBackIcon, ArrowForwardIcon, CheckIcon, LocationOnIcon, StarIcon } 
 
 type Advocate = { name: string; area: string; rating: string; reviews: number; city: string; photo: string };
 
-// Horizontal scroll-snap row with prev/next buttons and one dot per scroll position. With the four advocates in the
+// Horizontal scroll-snap row with prev/next buttons and one dot per scroll position. Only the x axis scrolls (overflow-x
+// alone would make y scrollable too), and the scrollbar is hidden in every browser; swipe or use the arrows. With the four advocates in the
 // mockup, all fit at desktop width (one dot); smaller screens scroll.
 export function AdvocateCarousel({ advocates }: { advocates: Advocate[] }) {
   const track = useRef<HTMLUListElement>(null);
@@ -55,7 +56,7 @@ export function AdvocateCarousel({ advocates }: { advocates: Advocate[] }) {
       {/* At desktop the arrows sit outside the cards, as in the mockup; on smaller screens they sit beside the dots. */}
       <div className="relative">
         <span className="absolute top-1/2 -left-12 z-10 hidden -translate-y-1/2 xl:block">{prevButton}</span>
-        <ul ref={track} className="flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth py-1 [scrollbar-width:none]">
+        <ul ref={track} className="flex snap-x snap-mandatory gap-4 overflow-x-auto overflow-y-hidden overscroll-x-contain scroll-smooth py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {advocates.map((a) => (
             <li key={a.name} className="w-[267px] shrink-0 snap-start xl:w-[calc((100%-48px)/4)]">
               <Link href="/find-a-lawyer" className="flex h-full gap-4 rounded-2xl border border-line bg-white p-2.5 shadow-soft hover:shadow-card">
