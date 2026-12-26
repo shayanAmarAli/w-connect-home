@@ -2,7 +2,8 @@ import Image from "next/image";
 import { CitySelect } from "./city-select";
 import { ArrowForwardIcon, GavelIcon, LocationOnIcon, SearchIcon } from "./icons";
 
-// Hero: headline, intro and search on the left; courthouse, scales and gavel photo (cropped from the mockup) on the right.
+// Hero: headline, intro and search on the left; courthouse, scales and gavel photo on the right (square source,
+// focused slightly below centre so the gavel and desk stay in view when the box is wider than tall).
 const CITIES = ["Lahore", "Karachi", "Islamabad", "Rawalpindi"];
 
 export function Hero() {
@@ -44,12 +45,12 @@ export function Hero() {
       {/* Desktop: the photo fills the right edge and fades into the page on its left, as in the mockup. */}
       <div className="relative -mt-6 h-56 sm:h-72 lg:absolute lg:top-0 lg:right-0 lg:mt-0 lg:h-full lg:w-[534px] xl:w-[45%] 2xl:right-[max(0px,calc((100%-1600px)/2))] 2xl:w-[720px]">
         <Image
-          src="/images/hero.jpg"
-          alt="Courthouse with the Pakistan flag, scales of justice and a gavel on law books"
+          src="/images/header_image.jpeg"
+          alt="Courthouse with scales of justice and a gavel on law books"
           fill
           preload
           sizes="(min-width: 1536px) 720px, (min-width: 1280px) 45vw, (min-width: 1024px) 534px, 100vw"
-          className="object-cover object-right lg:[mask-image:linear-gradient(to_right,transparent,black_28%)] min-[1600px]:[mask-image:linear-gradient(to_right,transparent,black_28%,black_88%,transparent)]"
+          className="object-cover object-[50%_60%] lg:[mask-image:linear-gradient(to_right,transparent,black_28%)] 2xl:[mask-image:linear-gradient(to_right,transparent,black_28%,black_88%,transparent)]"
         />
       </div>
     </section>
