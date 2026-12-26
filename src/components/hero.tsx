@@ -8,19 +8,19 @@ const CITIES = ["Lahore", "Karachi", "Islamabad", "Rawalpindi"];
 export function Hero() {
   return (
     <section className="relative overflow-hidden bg-linear-to-b from-[#f4f9fd] to-white">
-      <div className="relative mx-auto max-w-[1160px] px-5 pt-8 lg:min-h-[310px] lg:pt-9">
+      <div className="relative mx-auto max-w-[1160px] px-5 pt-10 pb-14 lg:min-h-[360px] lg:pt-12 lg:pb-16">
         <div className="relative z-10 max-w-[663px]">
           <h1 className="font-heading font-extrabold tracking-[-0.02em]">
             <span className="block text-[40px] leading-[1.05] text-brand-deep sm:text-[54px] lg:text-[66px]">Need a Lawyer?</span>
             <span className="block text-[34px] leading-[1.1] text-navy sm:text-[44px] lg:text-[53px]">We&apos;re Here to Help.</span>
           </h1>
-          <p className="mt-3 text-base leading-[26px] text-body sm:text-[17px]">
+          <p className="mt-4 text-base leading-[26px] text-body sm:text-[17px]">
             Find the right lawyer for your legal matter.
             <br />
             Get trusted advice and support — all in one place.
           </p>
 
-          <form action="/find-a-lawyer" className="mt-5 flex flex-col gap-3 rounded-3xl bg-white p-3 shadow-card sm:flex-row sm:items-center sm:gap-4 sm:rounded-full sm:py-2 sm:pr-2 sm:pl-6">
+          <form action="/find-a-lawyer" className="mt-7 flex flex-col gap-3 rounded-3xl bg-white p-3 shadow-card sm:flex-row sm:items-center sm:gap-4 sm:rounded-full sm:py-2 sm:pr-2 sm:pl-6">
             <label className="flex min-w-0 flex-[1.3] items-center gap-3">
               <GavelIcon size={24} className="shrink-0 text-brand" />
               <span className="min-w-0 flex-1">
@@ -41,14 +41,14 @@ export function Hero() {
       </div>
 
       {/* Desktop: the photo fills the right edge and fades into the page on its left, as in the mockup. */}
-      <div className="relative mt-6 h-56 sm:h-72 lg:absolute lg:top-0 lg:right-0 lg:mt-0 lg:h-full lg:w-[534px] xl:w-[45%]">
+      <div className="relative -mt-6 h-56 sm:h-72 lg:absolute lg:top-0 lg:right-0 lg:mt-0 lg:h-full lg:w-[534px] xl:w-[45%] 2xl:right-[max(0px,calc((100%-1600px)/2))] 2xl:w-[720px]">
         <Image
           src="/images/hero.jpg"
           alt="Courthouse with the Pakistan flag, scales of justice and a gavel on law books"
           fill
           preload
-          sizes="(min-width: 1280px) 45vw, (min-width: 1024px) 534px, 100vw"
-          className="object-cover object-right lg:[mask-image:linear-gradient(to_right,transparent,black_28%)]"
+          sizes="(min-width: 1536px) 720px, (min-width: 1280px) 45vw, (min-width: 1024px) 534px, 100vw"
+          className="object-cover object-right lg:[mask-image:linear-gradient(to_right,transparent,black_28%)] min-[1600px]:[mask-image:linear-gradient(to_right,transparent,black_28%,black_88%,transparent)]"
         />
       </div>
     </section>

@@ -45,7 +45,7 @@ public/images/                  logos and photos
 - "Find a Lawyer" and "Our Services" show a dropdown chevron in the mockup, but no menu content was supplied, so they
   are plain links. The language menu has English only.
 - FAQ answers: the mockup shows only the questions; the answers restate what the page itself says.
-- Social icons have no profile URLs yet, so they are labelled but not linked.
+- Social icons link to each platform's home page as a placeholder; replace with WakeelConnect's profile URLs.
 - The advocate carousel shows one dot per scroll position. With the four advocates in the mockup, all fit on desktop
   (one dot); the mockup's three dots imply more advocates.
 - The footer says "© 2025", as in the mockup.

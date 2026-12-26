@@ -27,7 +27,7 @@ import {
 
 function SectionHeading({ title, sub, id }: { title: string; sub: string; id?: string }) {
   return (
-    <div className="flex flex-col items-center gap-1 text-center">
+    <div className="flex flex-col items-center gap-2 text-center">
       <div className="flex items-center gap-5 sm:gap-8">
         <span aria-hidden className="hidden h-0.5 w-16 rounded-full bg-brand sm:block sm:w-24" />
         <h2 id={id} className="font-heading text-2xl font-extrabold tracking-[-0.01em] text-navy sm:text-[30px] sm:leading-9">{title}</h2>
@@ -51,18 +51,18 @@ const CATEGORIES = [
 
 export function Categories() {
   return (
-    <section aria-labelledby="categories-title" className="relative -mt-6 overflow-hidden rounded-t-[48px] bg-white pt-7 pb-[52px] sm:rounded-t-[50%_48px]">
+    <section aria-labelledby="categories-title" className="relative -mt-6 overflow-hidden rounded-t-[48px] bg-white pt-12 pb-16 sm:rounded-t-[50%_48px] lg:pt-14 lg:pb-20">
       <Image src="/images/skyline-left.jpg" alt="" width={322} height={115} className="pointer-events-none absolute bottom-0 left-0 hidden w-[322px] opacity-80 mix-blend-multiply md:block [mask-image:linear-gradient(to_right,black_55%,transparent),linear-gradient(to_bottom,transparent,black_35%,black_70%,transparent)] [mask-composite:intersect]" />
       <Image src="/images/skyline-right.jpg" alt="" width={320} height={115} className="pointer-events-none absolute right-0 bottom-0 hidden w-[320px] opacity-80 mix-blend-multiply md:block [mask-image:linear-gradient(to_left,black_55%,transparent),linear-gradient(to_bottom,transparent,black_35%,black_70%,transparent)] [mask-composite:intersect]" />
       <div className="relative mx-auto max-w-[1160px] px-5">
         <SectionHeading id="categories-title" title="Popular Legal Problems" sub="Choose the category that matches your issue" />
-        <ul className="mt-2.5 grid gap-x-4 gap-y-3.5 sm:grid-cols-2 xl:grid-cols-4">
+        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:mt-10 xl:grid-cols-4">
           {CATEGORIES.map((c) => (
             <li key={c.title}>
-              <Link href="/find-a-lawyer" className="group flex h-full min-h-[84px] items-center gap-3 rounded-2xl border border-line bg-[#fcfcfc] p-1.5 pr-3.5 shadow-soft transition-shadow hover:shadow-card">
+              <Link href="/find-a-lawyer" className="group flex h-full min-h-[88px] items-center gap-3 rounded-2xl border border-line bg-[#fcfcfc] p-2 pr-3.5 shadow-soft transition-shadow hover:shadow-card">
                 <span className="flex size-[71px] shrink-0 items-center justify-center rounded-full bg-mint text-brand">{c.icon}</span>
                 <span className="min-w-0 flex-1">
-                  <span className="block font-heading text-sm font-bold text-ink">{c.title}</span>
+                  <span className="block font-heading text-sm font-bold text-ink xl:whitespace-nowrap">{c.title}</span>
                   <span className="block text-xs leading-[18px] text-body">{c.sub}</span>
                 </span>
                 <ArrowCircleRightIcon size={24} className="shrink-0 text-brand transition-transform group-hover:translate-x-0.5" />
@@ -70,7 +70,7 @@ export function Categories() {
             </li>
           ))}
         </ul>
-        <div className="mt-3 flex justify-center">
+        <div className="mt-8 flex justify-center lg:mt-10">
           <Link href="/find-a-lawyer" className="inline-flex items-center gap-2 rounded-full bg-brand px-7 py-2.5 font-heading text-sm font-bold text-white shadow-soft hover:bg-brand-deep">
             View All Categories <ArrowForwardIcon size={18} />
           </Link>
@@ -88,20 +88,20 @@ const STEPS = [
 
 export function HowItWorks() {
   return (
-    <section aria-labelledby="how-it-works" className="relative -mt-[30px] pb-3">
+    <section aria-labelledby="how-it-works" className="relative py-12 lg:py-16">
       <div className="mx-auto max-w-[1160px] px-5">
         <SectionHeading id="how-it-works" title="How WakeelConnect Works?" sub="Get legal help in just 3 simple steps." />
-        <ol className="mt-1.5 flex flex-col items-stretch gap-3 lg:flex-row lg:items-center lg:gap-0">
+        <ol className="mt-8 flex flex-col items-stretch gap-4 lg:mt-10 lg:flex-row lg:items-center lg:gap-0">
           {STEPS.map((s, i) => (
             <li key={s.n} className="contents">
-              <div className="flex flex-1 items-center gap-4 rounded-2xl border border-line bg-white p-2 pr-5 shadow-soft lg:max-w-[333px]">
+              <div className="flex flex-1 items-center gap-4 rounded-2xl border border-line bg-white p-3 pr-5 shadow-soft lg:max-w-[333px]">
                 <span className="flex size-[75px] shrink-0 items-center justify-center rounded-full bg-mint text-brand">{s.icon}</span>
                 <span>
                   <span className="flex items-center gap-2.5">
                     <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-brand font-heading text-xs font-bold text-white">{s.n}</span>
                     <span className="font-heading text-[15px] font-bold text-ink">{s.title}</span>
                   </span>
-                  <span className="mt-1 block pl-[34px] text-xs leading-[18px] text-muted">{s.text}</span>
+                  <span className="mt-1.5 block pl-[34px] text-xs leading-[18px] text-muted">{s.text}</span>
                 </span>
               </div>
               {i < STEPS.length - 1 && (
@@ -126,7 +126,7 @@ const ADVOCATES = [
 
 export function FeaturedAdvocates() {
   return (
-    <section aria-labelledby="advocates-title" className="relative overflow-hidden bg-white pt-4 pb-3">
+    <section aria-labelledby="advocates-title" className="relative overflow-hidden bg-white py-12 lg:py-16">
       <div aria-hidden className="pointer-events-none absolute -top-10 -right-24 size-80 rounded-full bg-mint" />
       <div className="relative mx-auto max-w-[1160px] px-5">
         <SectionHeading id="advocates-title" title="Featured Verified Advocates" sub="Trusted professionals, ready to help you" />
@@ -146,19 +146,19 @@ const REASONS = [
 export function WhyChoose() {
   return (
     <section aria-labelledby="why-title" className="border-t border-line bg-white">
-      <div className="mx-auto grid max-w-[1160px] items-center gap-6 px-5 py-4 xl:grid-cols-[1fr_742px]">
+      <div className="mx-auto grid max-w-[1160px] items-center gap-8 px-5 py-12 lg:py-14 xl:grid-cols-[1fr_742px]">
         <div className="flex flex-col items-start gap-1">
           <h2 id="why-title" className="font-heading text-2xl font-extrabold tracking-[-0.01em] text-brand-deep sm:text-[25px] xl:whitespace-nowrap">Why Choose WakeelConnect?</h2>
           <p className="text-[15px] text-body">Your trusted legal partner in Pakistan</p>
-          <Link href="/about" className="mt-3 inline-flex items-center gap-2 rounded-full bg-brand px-6 py-2 font-heading text-sm font-bold text-white hover:bg-brand-deep">
+          <Link href="/about" className="mt-5 inline-flex items-center gap-2 rounded-full bg-brand px-6 py-2.5 font-heading text-sm font-bold text-white hover:bg-brand-deep">
             Learn More <ArrowForwardIcon size={18} />
           </Link>
         </div>
-        <ul className="grid grid-cols-2 gap-y-5 rounded-3xl bg-band px-4 py-3 sm:grid-cols-4">
+        <ul className="grid grid-cols-2 gap-y-6 rounded-3xl bg-band px-4 py-6 sm:grid-cols-4">
           {REASONS.map((r, i) => (
             <li key={r.title} className={`flex flex-col items-center px-2 text-center ${i > 0 ? "sm:border-l sm:border-line" : ""}`}>
               <span className="flex size-11 items-center justify-center rounded-full bg-mint text-brand">{r.icon}</span>
-              <span className="mt-1.5 font-heading text-[13px] font-bold text-ink">{r.title}</span>
+              <span className="mt-2.5 font-heading text-[13px] font-bold text-ink">{r.title}</span>
               <span className="text-[11px] leading-4 text-muted">{r.sub}</span>
             </li>
           ))}
@@ -173,17 +173,17 @@ const CHECKS = ["Identity Verification", "Professional Credentials", "Client Rev
 export function Verification() {
   return (
     <section aria-labelledby="verification-title" className="relative overflow-hidden bg-linear-to-r from-[#f3f3f3] via-white to-mint-strong">
-      <div className="relative mx-auto grid max-w-[1160px] items-center gap-6 px-5 py-4 md:grid-cols-[357px_1fr] md:py-0 lg:grid-cols-[357px_1fr_260px]">
+      <div className="relative mx-auto grid max-w-[1160px] items-center gap-8 px-5 py-10 md:grid-cols-[357px_1fr] lg:grid-cols-[357px_1fr_260px] lg:py-12">
         <Image src="/images/verification.jpg" alt="Checklist and shield with scales of justice" width={357} height={175} className="mx-auto mix-blend-multiply [mask-image:linear-gradient(to_right,black_70%,transparent)]" />
         <div className="flex flex-col items-start">
           <h2 id="verification-title" className="font-heading text-xl font-extrabold text-navy sm:text-[22px]">Advocate Verification Process</h2>
           <p className="text-[15px] text-body">Your trust is our priority</p>
-          <p className="mt-2 max-w-[400px] text-xs leading-[18px] text-muted">Every lawyer on WakeelConnect goes through a strict verification process for your peace of mind.</p>
-          <Link href="/about" className="mt-3 inline-flex items-center gap-2 rounded-full border-[1.5px] border-brand bg-white px-5 py-1.5 font-heading text-[13px] font-bold text-brand hover:bg-mint">
+          <p className="mt-3 max-w-[400px] text-xs leading-[18px] text-muted">Every lawyer on WakeelConnect goes through a strict verification process for your peace of mind.</p>
+          <Link href="/about" className="mt-5 inline-flex items-center gap-2 rounded-full border-[1.5px] border-brand bg-white px-5 py-2 font-heading text-[13px] font-bold text-brand hover:bg-mint">
             Learn More <ArrowForwardIcon size={16} />
           </Link>
         </div>
-        <ul className="flex flex-col gap-3 md:col-span-2 lg:col-span-1">
+        <ul className="flex flex-col gap-4 md:col-span-2 lg:col-span-1">
           {CHECKS.map((c) => (
             <li key={c} className="flex items-center gap-3 text-[13px] text-ink">
               <TaskAltIcon size={20} className="shrink-0 text-brand" />
@@ -223,13 +223,13 @@ function Stars() {
 export function TestimonialsFaq() {
   return (
     <section className="bg-white">
-      <div className="mx-auto grid max-w-[1160px] gap-8 px-5 pt-5 pb-5 lg:grid-cols-[1fr_auto_340px]">
+      <div className="mx-auto grid max-w-[1160px] gap-10 px-5 py-12 lg:grid-cols-[1fr_auto_340px] lg:py-16">
         <div aria-labelledby="clients-title">
           <h2 id="clients-title" className="font-heading text-xl font-extrabold text-navy sm:text-[22px]">What Our Clients Say</h2>
           <p className="text-[13px] text-body">Real stories. Real satisfaction.</p>
-          <ul className="mt-3 grid gap-4 md:grid-cols-3">
+          <ul className="mt-6 grid gap-5 md:grid-cols-3">
             {TESTIMONIALS.map((t) => (
-              <li key={t.name} className="flex flex-col justify-between gap-2.5 rounded-2xl border border-line bg-white p-3 shadow-soft">
+              <li key={t.name} className="flex flex-col justify-between gap-4 rounded-2xl border border-line bg-white p-4 shadow-soft">
                 <blockquote className="flex gap-2 text-xs leading-[19px] text-body">
                   <FormatQuoteIcon size={22} className="shrink-0 rotate-180 text-brand" />
                   <p>&ldquo;{t.quote}&rdquo;</p>
@@ -252,18 +252,18 @@ export function TestimonialsFaq() {
         <div aria-labelledby="faq-title">
           <h2 id="faq-title" className="font-heading text-xl font-extrabold text-navy sm:text-[22px]">Frequently Asked Questions</h2>
           <p className="text-[13px] text-body">Find quick answers to common questions.</p>
-          <div className="mt-2 flex flex-col gap-0.5">
+          <div className="mt-6 flex flex-col gap-2">
             {FAQS.map((f) => (
               <details key={f.q} className="group rounded-lg border border-line bg-white">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-3 py-[5px] text-xs font-medium text-ink [&::-webkit-details-marker]:hidden">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-3.5 py-2.5 text-xs font-medium text-ink [&::-webkit-details-marker]:hidden">
                   {f.q}
                   <ExpandMoreIcon size={18} className="shrink-0 text-brand transition-transform group-open:rotate-180" />
                 </summary>
-                <p className="px-3 pb-2.5 text-xs leading-[18px] text-muted">{f.a}</p>
+                <p className="px-3.5 pb-3 text-xs leading-[18px] text-muted">{f.a}</p>
               </details>
             ))}
           </div>
-          <Link href="/faqs" className="mt-1 inline-flex items-center gap-1 py-1 font-heading text-xs font-bold text-brand">
+          <Link href="/faqs" className="mt-3 inline-flex items-center gap-1 py-1 font-heading text-xs font-bold text-brand">
             View More FAQs <ArrowForwardIcon size={14} />
           </Link>
         </div>
@@ -274,8 +274,8 @@ export function TestimonialsFaq() {
 
 export function CtaBanner() {
   return (
-    <section className="bg-white px-5 pb-6">
-      <div className="relative mx-auto flex max-w-[1240px] flex-col items-start gap-5 overflow-hidden rounded-[40px] bg-linear-to-r from-cta-light to-cta px-8 py-7 sm:flex-row sm:items-center sm:px-14 lg:py-[22px]">
+    <section className="bg-white px-5 pt-2 pb-16">
+      <div className="relative mx-auto flex max-w-[1240px] flex-col items-start gap-5 overflow-hidden rounded-[40px] bg-linear-to-r from-cta-light to-cta px-8 py-7 sm:flex-row sm:items-center sm:px-14 lg:py-8">
         <Image src="/images/cta-court.jpg" alt="" width={321} height={107} className="pointer-events-none absolute top-0 right-0 hidden h-full w-auto object-cover [mask-image:linear-gradient(to_right,transparent,black_35%)] lg:block" />
         <BalanceIcon size={52} className="relative shrink-0 text-white" />
         <div className="relative flex-1">

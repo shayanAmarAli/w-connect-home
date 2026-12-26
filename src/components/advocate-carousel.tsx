@@ -51,7 +51,7 @@ export function AdvocateCarousel({ advocates }: { advocates: Advocate[] }) {
   );
 
   return (
-    <div className="mt-2">
+    <div className="mt-8 lg:mt-10">
       {/* At desktop the arrows sit outside the cards, as in the mockup; on smaller screens they sit beside the dots. */}
       <div className="relative">
         <span className="absolute top-1/2 -left-12 z-10 hidden -translate-y-1/2 xl:block">{prevButton}</span>
@@ -81,7 +81,7 @@ export function AdvocateCarousel({ advocates }: { advocates: Advocate[] }) {
         </ul>
         <span className="absolute top-1/2 -right-12 z-10 hidden -translate-y-1/2 xl:block">{nextButton}</span>
       </div>
-      <div className="mt-2.5 flex items-center justify-center gap-3">
+      <div className="mt-5 flex items-center justify-center gap-3">
         <span className="xl:hidden">{prevButton}</span>
         <span className="flex gap-1.5" aria-hidden>
           {Array.from({ length: pages }, (_, i) => (
