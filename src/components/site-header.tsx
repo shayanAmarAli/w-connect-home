@@ -1,0 +1,80 @@
+import Image from "next/image";
+import Link from "next/link";
+import { ExpandMoreIcon, HomeIcon, LanguageIcon, SendIcon } from "./icons";
+
+// Header from the mockup: logo (from the Wakeel Connect site) | nav with Home active | language, Login, Post a Brief.
+// Pages other than Home don't exist yet, so those links point at planned URLs.
+const NAV = [
+  { label: "Find a Lawyer", href: "/find-a-lawyer", menu: true },
+  { label: "Our Services", href: "/services", menu: true },
+  { label: "How It Works", href: "#how-it-works" },
+  { label: "About Us", href: "/about" },
+  { label: "Blogs", href: "/blogs" },
+];
+
+export function SiteHeader() {
+  return (
+    <header className="relative z-20 bg-white/90 shadow-[0_1px_0_0_rgb(20_43_60/0.06)] backdrop-blur-md">
+      <div className="mx-auto flex h-[68px] max-w-[1160px] items-center justify-between gap-4 px-5">
+        <div className="flex items-center gap-6">
+          <Link href="/" aria-label="WakeelConnect home" className="shrink-0">
+            <Image src="/images/wakeel-connect-logo.png" alt="WakeelConnect" width={155} height={50} preload className="h-auto w-[132px] sm:w-[155px]" />
+          </Link>
+          <span aria-hidden className="hidden h-9 w-px bg-line xl:block" />
+          <nav aria-label="Main" className="hidden items-center gap-5 xl:flex">
+            <Link href="/" aria-current="page" className="relative flex items-center gap-1.5 py-2 text-[13px] font-semibold whitespace-nowrap text-brand">
+              <HomeIcon size={18} />
+              Home
+              <span aria-hidden className="absolute inset-x-0 -bottom-1.5 h-0.5 rounded-full bg-brand" />
+            </Link>
+            {NAV.map((item) => (
+              <Link key={item.label} href={item.href} className="flex items-center gap-0.5 text-[13px] font-medium whitespace-nowrap text-ink hover:text-brand">
+                {item.label}
+                {item.menu && <ExpandMoreIcon size={16} />}
+              </Link>
+            ))}
+          </nav>
+        </div>
+
+        <div className="flex items-center gap-3">
+          <details className="group relative hidden xl:block">
+            <summary className="flex cursor-pointer list-none items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium text-ink hover:bg-mint [&::-webkit-details-marker]:hidden">
+              <LanguageIcon size={20} />
+              EN
+              <ExpandMoreIcon size={16} />
+            </summary>
+            <ul className="absolute top-full right-0 mt-2 w-36 rounded-xl border border-line bg-white p-1 text-sm shadow-card">
+              <li>
+                <span aria-current="true" className="block rounded-lg bg-mint px-3 py-2 font-semibold text-brand">English</span>
+              </li>
+            </ul>
+          </details>
+          <Link href="/login" className="hidden rounded-full border-[1.5px] border-brand px-5 py-2 font-heading text-sm font-semibold whitespace-nowrap text-brand hover:bg-mint sm:inline-flex">
+            Login
+          </Link>
+          <Link href="/post-a-brief" className="inline-flex items-center gap-2 rounded-full bg-brand px-4 py-2 font-heading text-sm font-bold whitespace-nowrap text-white shadow-soft hover:bg-brand-deep sm:px-5">
+            Post a Brief <SendIcon size={18} className="-rotate-[25deg]" />
+          </Link>
+          {/* Below xl the nav doesn't fit, so it moves into this menu (not in the mockup). */}
+          <details className="group relative xl:hidden">
+            <summary aria-label="Menu" className="flex size-10 cursor-pointer list-none items-center justify-center rounded-full border border-line text-ink [&::-webkit-details-marker]:hidden">
+              <svg width="18" height="18" viewBox="120 -840 720 720" fill="currentColor" aria-hidden className="group-open:hidden">
+                <path d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z" />
+              </svg>
+              <svg width="14" height="14" viewBox="200 -760 560 560" fill="currentColor" aria-hidden className="hidden group-open:block">
+                <path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z" />
+              </svg>
+            </summary>
+            <nav aria-label="Main" className="absolute top-full right-0 mt-3 flex w-56 flex-col gap-1 rounded-2xl border border-line bg-white p-2 shadow-card">
+              <Link href="/" aria-current="page" className="rounded-xl bg-mint px-4 py-2.5 text-sm font-semibold text-brand">Home</Link>
+              {NAV.map((item) => (
+                <Link key={item.label} href={item.href} className="rounded-xl px-4 py-2.5 text-sm font-medium text-ink hover:bg-mint">{item.label}</Link>
+              ))}
+              <Link href="/login" className="rounded-xl px-4 py-2.5 text-sm font-medium text-ink hover:bg-mint sm:hidden">Login</Link>
+            </nav>
+          </details>
+        </div>
+      </div>
+    </header>
+  );
+}

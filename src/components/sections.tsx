@@ -1,0 +1,291 @@
+import Image from "next/image";
+import Link from "next/link";
+import { AdvocateCarousel } from "./advocate-carousel";
+import {
+  AccountBalanceIcon,
+  ArrowCircleRightIcon,
+  ArrowForwardIcon,
+  BalanceIcon,
+  BoltIcon,
+  CalendarMonthIcon,
+  ExpandMoreIcon,
+  FormatQuoteIcon,
+  GroupsIcon,
+  HeadsetMicIcon,
+  HomeIcon,
+  LockIcon,
+  MoreHorizIcon,
+  PlagiarismIcon,
+  SearchIcon,
+  StarIcon,
+  TaskAltIcon,
+  VerifiedUserIcon,
+  WorkIcon,
+} from "./icons";
+
+// Homepage sections, in mockup order. Sizes are the mockup measured at a 1280px desktop width.
+
+function SectionHeading({ title, sub, id }: { title: string; sub: string; id?: string }) {
+  return (
+    <div className="flex flex-col items-center gap-1 text-center">
+      <div className="flex items-center gap-5 sm:gap-8">
+        <span aria-hidden className="hidden h-0.5 w-16 rounded-full bg-brand sm:block sm:w-24" />
+        <h2 id={id} className="font-heading text-2xl font-extrabold tracking-[-0.01em] text-navy sm:text-[30px] sm:leading-9">{title}</h2>
+        <span aria-hidden className="hidden h-0.5 w-16 rounded-full bg-brand sm:block sm:w-24" />
+      </div>
+      <p className="text-[15px] font-medium text-body">{sub}</p>
+    </div>
+  );
+}
+
+const CATEGORIES = [
+  { title: "Property Issues", sub: "Land & Property Disputes", icon: <HomeIcon size={36} /> },
+  { title: "Family Matters", sub: "Divorce, Khula, Child Custody", icon: <GroupsIcon size={38} /> },
+  { title: "Inheritance", sub: "Property Distribution & Succession", icon: <PlagiarismIcon size={36} /> },
+  { title: "Business Matters", sub: "Agreements & Business Disputes", icon: <WorkIcon size={36} /> },
+  { title: "Criminal Matters", sub: "FIR, Bail & Defence", icon: <BalanceIcon size={38} /> },
+  { title: "Tax & FBR", sub: "Tax Notices & Tax Disputes", icon: <Image src="/images/tax-icon.png" alt="" width={56} height={56} className="size-14 rounded-full" /> },
+  { title: "Civil Matters", sub: "Contracts & Claims", icon: <AccountBalanceIcon size={36} /> },
+  { title: "More Categories", sub: "Explore More Legal Services", icon: <MoreHorizIcon size={36} /> },
+];
+
+export function Categories() {
+  return (
+    <section aria-labelledby="categories-title" className="relative -mt-6 overflow-hidden rounded-t-[48px] bg-white pt-7 pb-[52px] sm:rounded-t-[50%_48px]">
+      <Image src="/images/skyline-left.jpg" alt="" width={322} height={115} className="pointer-events-none absolute bottom-0 left-0 hidden w-[322px] opacity-80 mix-blend-multiply md:block [mask-image:linear-gradient(to_right,black_55%,transparent),linear-gradient(to_bottom,transparent,black_35%,black_70%,transparent)] [mask-composite:intersect]" />
+      <Image src="/images/skyline-right.jpg" alt="" width={320} height={115} className="pointer-events-none absolute right-0 bottom-0 hidden w-[320px] opacity-80 mix-blend-multiply md:block [mask-image:linear-gradient(to_left,black_55%,transparent),linear-gradient(to_bottom,transparent,black_35%,black_70%,transparent)] [mask-composite:intersect]" />
+      <div className="relative mx-auto max-w-[1160px] px-5">
+        <SectionHeading id="categories-title" title="Popular Legal Problems" sub="Choose the category that matches your issue" />
+        <ul className="mt-2.5 grid gap-x-4 gap-y-3.5 sm:grid-cols-2 xl:grid-cols-4">
+          {CATEGORIES.map((c) => (
+            <li key={c.title}>
+              <Link href="/find-a-lawyer" className="group flex h-full min-h-[84px] items-center gap-3 rounded-2xl border border-line bg-[#fcfcfc] p-1.5 pr-3.5 shadow-soft transition-shadow hover:shadow-card">
+                <span className="flex size-[71px] shrink-0 items-center justify-center rounded-full bg-mint text-brand">{c.icon}</span>
+                <span className="min-w-0 flex-1">
+                  <span className="block font-heading text-sm font-bold text-ink">{c.title}</span>
+                  <span className="block text-xs leading-[18px] text-body">{c.sub}</span>
+                </span>
+                <ArrowCircleRightIcon size={24} className="shrink-0 text-brand transition-transform group-hover:translate-x-0.5" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-3 flex justify-center">
+          <Link href="/find-a-lawyer" className="inline-flex items-center gap-2 rounded-full bg-brand px-7 py-2.5 font-heading text-sm font-bold text-white shadow-soft hover:bg-brand-deep">
+            View All Categories <ArrowForwardIcon size={18} />
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const STEPS = [
+  { n: 1, title: "Tell us what you need", text: "Search by your legal issue and the city.", icon: <SearchIcon size={34} /> },
+  { n: 2, title: "Choose a lawyer", text: "Review profiles, experience and fees.", icon: <GroupsIcon size={36} /> },
+  { n: 3, title: "Book a consultation", text: "Pick a time and get expert advice.", icon: <CalendarMonthIcon size={32} /> },
+];
+
+export function HowItWorks() {
+  return (
+    <section aria-labelledby="how-it-works" className="relative -mt-[30px] pb-3">
+      <div className="mx-auto max-w-[1160px] px-5">
+        <SectionHeading id="how-it-works" title="How WakeelConnect Works?" sub="Get legal help in just 3 simple steps." />
+        <ol className="mt-1.5 flex flex-col items-stretch gap-3 lg:flex-row lg:items-center lg:gap-0">
+          {STEPS.map((s, i) => (
+            <li key={s.n} className="contents">
+              <div className="flex flex-1 items-center gap-4 rounded-2xl border border-line bg-white p-2 pr-5 shadow-soft lg:max-w-[333px]">
+                <span className="flex size-[75px] shrink-0 items-center justify-center rounded-full bg-mint text-brand">{s.icon}</span>
+                <span>
+                  <span className="flex items-center gap-2.5">
+                    <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-brand font-heading text-xs font-bold text-white">{s.n}</span>
+                    <span className="font-heading text-[15px] font-bold text-ink">{s.title}</span>
+                  </span>
+                  <span className="mt-1 block pl-[34px] text-xs leading-[18px] text-muted">{s.text}</span>
+                </span>
+              </div>
+              {i < STEPS.length - 1 && (
+                <span aria-hidden className="hidden flex-1 justify-center text-brand lg:flex lg:max-w-[58px]">
+                  <ArrowForwardIcon size={22} />
+                </span>
+              )}
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+const ADVOCATES = [
+  { name: "Ali Raza Khan", area: "Property & Civil Law", rating: "4.8", reviews: 220, city: "Lahore", photo: "/images/advocate-1.jpg" },
+  { name: "Ayesha Fatima", area: "Family Law", rating: "4.8", reviews: 280, city: "Karachi", photo: "/images/advocate-2.jpg" },
+  { name: "Usman Tariq", area: "Criminal Law", rating: "4.7", reviews: 250, city: "Islamabad", photo: "/images/advocate-3.jpg" },
+  { name: "Faisal Mahmood", area: "Tax & FBR Law", rating: "4.7", reviews: 210, city: "Rawalpindi", photo: "/images/advocate-4.jpg" },
+];
+
+export function FeaturedAdvocates() {
+  return (
+    <section aria-labelledby="advocates-title" className="relative overflow-hidden bg-white pt-4 pb-3">
+      <div aria-hidden className="pointer-events-none absolute -top-10 -right-24 size-80 rounded-full bg-mint" />
+      <div className="relative mx-auto max-w-[1160px] px-5">
+        <SectionHeading id="advocates-title" title="Featured Verified Advocates" sub="Trusted professionals, ready to help you" />
+        <AdvocateCarousel advocates={ADVOCATES} />
+      </div>
+    </section>
+  );
+}
+
+const REASONS = [
+  { title: "Verified Advocates", sub: "Trusted & Background Checked", icon: <VerifiedUserIcon size={26} /> },
+  { title: "Transparent Fees", sub: "No Hidden Charges", icon: <BoltIcon size={26} /> },
+  { title: "Secure Platform", sub: "Your Data is Safe", icon: <LockIcon size={26} /> },
+  { title: "24/7 Support", sub: "Always Here to Help", icon: <HeadsetMicIcon size={26} /> },
+];
+
+export function WhyChoose() {
+  return (
+    <section aria-labelledby="why-title" className="border-t border-line bg-white">
+      <div className="mx-auto grid max-w-[1160px] items-center gap-6 px-5 py-4 xl:grid-cols-[1fr_742px]">
+        <div className="flex flex-col items-start gap-1">
+          <h2 id="why-title" className="font-heading text-2xl font-extrabold tracking-[-0.01em] text-brand-deep sm:text-[25px] xl:whitespace-nowrap">Why Choose WakeelConnect?</h2>
+          <p className="text-[15px] text-body">Your trusted legal partner in Pakistan</p>
+          <Link href="/about" className="mt-3 inline-flex items-center gap-2 rounded-full bg-brand px-6 py-2 font-heading text-sm font-bold text-white hover:bg-brand-deep">
+            Learn More <ArrowForwardIcon size={18} />
+          </Link>
+        </div>
+        <ul className="grid grid-cols-2 gap-y-5 rounded-3xl bg-band px-4 py-3 sm:grid-cols-4">
+          {REASONS.map((r, i) => (
+            <li key={r.title} className={`flex flex-col items-center px-2 text-center ${i > 0 ? "sm:border-l sm:border-line" : ""}`}>
+              <span className="flex size-11 items-center justify-center rounded-full bg-mint text-brand">{r.icon}</span>
+              <span className="mt-1.5 font-heading text-[13px] font-bold text-ink">{r.title}</span>
+              <span className="text-[11px] leading-4 text-muted">{r.sub}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+const CHECKS = ["Identity Verification", "Professional Credentials", "Client Reviews", "Regulatory Compliance"];
+
+export function Verification() {
+  return (
+    <section aria-labelledby="verification-title" className="relative overflow-hidden bg-linear-to-r from-[#f3f3f3] via-white to-mint-strong">
+      <div className="relative mx-auto grid max-w-[1160px] items-center gap-6 px-5 py-4 md:grid-cols-[357px_1fr] md:py-0 lg:grid-cols-[357px_1fr_260px]">
+        <Image src="/images/verification.jpg" alt="Checklist and shield with scales of justice" width={357} height={175} className="mx-auto mix-blend-multiply [mask-image:linear-gradient(to_right,black_70%,transparent)]" />
+        <div className="flex flex-col items-start">
+          <h2 id="verification-title" className="font-heading text-xl font-extrabold text-navy sm:text-[22px]">Advocate Verification Process</h2>
+          <p className="text-[15px] text-body">Your trust is our priority</p>
+          <p className="mt-2 max-w-[400px] text-xs leading-[18px] text-muted">Every lawyer on WakeelConnect goes through a strict verification process for your peace of mind.</p>
+          <Link href="/about" className="mt-3 inline-flex items-center gap-2 rounded-full border-[1.5px] border-brand bg-white px-5 py-1.5 font-heading text-[13px] font-bold text-brand hover:bg-mint">
+            Learn More <ArrowForwardIcon size={16} />
+          </Link>
+        </div>
+        <ul className="flex flex-col gap-3 md:col-span-2 lg:col-span-1">
+          {CHECKS.map((c) => (
+            <li key={c} className="flex items-center gap-3 text-[13px] text-ink">
+              <TaskAltIcon size={20} className="shrink-0 text-brand" />
+              {c}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+const TESTIMONIALS = [
+  { quote: "WakeelConnect made it so easy to find a lawyer. The process was simple and the advocate was professional.", name: "Zainab Ali", city: "Lahore", photo: "/images/client-1.jpg" },
+  { quote: "Excellent platform! Got the right legal advice on my property issue. Highly recommended.", name: "Hassan Raza", city: "Karachi", photo: "/images/client-2.jpg" },
+  { quote: "Very helpful and trustworthy. I got clear guidance on my legal matter.", name: "Ayesha Khan", city: "Islamabad", photo: "/images/client-3.jpg" },
+];
+
+// The mockup shows only the questions; answers restate what the page itself says. Replace with approved copy.
+const FAQS = [
+  { q: "How do I find a lawyer on WakeelConnect?", a: "Search by your legal issue and city, review advocates' profiles, experience and fees, then book a consultation." },
+  { q: "Is the platform safe and secure?", a: "Yes. Every advocate goes through identity, credential and regulatory checks, and your data is kept secure." },
+  { q: "What are the consultation charges?", a: "Each advocate's fee is shown upfront on their profile, with no hidden charges." },
+  { q: "Can I get legal help in my city?", a: "Advocates are listed by city, including Lahore, Karachi, Islamabad and Rawalpindi. Choose your city in the search to see who is available." },
+];
+
+function Stars() {
+  return (
+    <span className="flex text-gold" role="img" aria-label="Rated 5 out of 5">
+      {[0, 1, 2, 3, 4].map((i) => (
+        <StarIcon key={i} size={14} />
+      ))}
+    </span>
+  );
+}
+
+export function TestimonialsFaq() {
+  return (
+    <section className="bg-white">
+      <div className="mx-auto grid max-w-[1160px] gap-8 px-5 pt-5 pb-5 lg:grid-cols-[1fr_auto_340px]">
+        <div aria-labelledby="clients-title">
+          <h2 id="clients-title" className="font-heading text-xl font-extrabold text-navy sm:text-[22px]">What Our Clients Say</h2>
+          <p className="text-[13px] text-body">Real stories. Real satisfaction.</p>
+          <ul className="mt-3 grid gap-4 md:grid-cols-3">
+            {TESTIMONIALS.map((t) => (
+              <li key={t.name} className="flex flex-col justify-between gap-2.5 rounded-2xl border border-line bg-white p-3 shadow-soft">
+                <blockquote className="flex gap-2 text-xs leading-[19px] text-body">
+                  <FormatQuoteIcon size={22} className="shrink-0 rotate-180 text-brand" />
+                  <p>&ldquo;{t.quote}&rdquo;</p>
+                </blockquote>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="flex items-center gap-2.5">
+                    <Image src={t.photo} alt="" width={36} height={36} className="size-9 rounded-full object-cover" />
+                    <span>
+                      <span className="block font-heading text-xs font-bold whitespace-nowrap text-ink">{t.name}</span>
+                      <span className="block text-[11px] text-muted">{t.city}</span>
+                    </span>
+                  </span>
+                  <Stars />
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <span aria-hidden className="hidden w-px bg-line lg:block" />
+        <div aria-labelledby="faq-title">
+          <h2 id="faq-title" className="font-heading text-xl font-extrabold text-navy sm:text-[22px]">Frequently Asked Questions</h2>
+          <p className="text-[13px] text-body">Find quick answers to common questions.</p>
+          <div className="mt-2 flex flex-col gap-0.5">
+            {FAQS.map((f) => (
+              <details key={f.q} className="group rounded-lg border border-line bg-white">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-3 py-[5px] text-xs font-medium text-ink [&::-webkit-details-marker]:hidden">
+                  {f.q}
+                  <ExpandMoreIcon size={18} className="shrink-0 text-brand transition-transform group-open:rotate-180" />
+                </summary>
+                <p className="px-3 pb-2.5 text-xs leading-[18px] text-muted">{f.a}</p>
+              </details>
+            ))}
+          </div>
+          <Link href="/faqs" className="mt-1 inline-flex items-center gap-1 py-1 font-heading text-xs font-bold text-brand">
+            View More FAQs <ArrowForwardIcon size={14} />
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function CtaBanner() {
+  return (
+    <section className="bg-white px-5 pb-6">
+      <div className="relative mx-auto flex max-w-[1240px] flex-col items-start gap-5 overflow-hidden rounded-[40px] bg-linear-to-r from-cta-light to-cta px-8 py-7 sm:flex-row sm:items-center sm:px-14 lg:py-[22px]">
+        <Image src="/images/cta-court.jpg" alt="" width={321} height={107} className="pointer-events-none absolute top-0 right-0 hidden h-full w-auto object-cover [mask-image:linear-gradient(to_right,transparent,black_35%)] lg:block" />
+        <BalanceIcon size={52} className="relative shrink-0 text-white" />
+        <div className="relative flex-1">
+          <h2 className="font-heading text-2xl font-extrabold text-white sm:text-[28px]">Get Expert Legal Help Today</h2>
+          <p className="text-[15px] text-white/90">Post a brief and connect with trusted lawyers in Pakistan.</p>
+        </div>
+        <Link href="/post-a-brief" className="relative inline-flex items-center gap-2 rounded-full bg-white px-8 py-3 font-heading text-base font-bold whitespace-nowrap text-brand hover:bg-mint lg:mr-[260px]">
+          Post a Brief <ArrowForwardIcon size={20} />
+        </Link>
+      </div>
+    </section>
+  );
+}
