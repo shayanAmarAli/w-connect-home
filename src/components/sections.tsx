@@ -52,8 +52,6 @@ const CATEGORIES = [
 export function Categories() {
   return (
     <section aria-labelledby="categories-title" className="relative -mt-6 overflow-hidden rounded-t-[48px] bg-white pt-10 pb-12 sm:rounded-t-[50%_48px] lg:pt-12 lg:pb-14">
-      <Image src="/images/skyline-left.webp" alt="" width={574} height={321} className="pointer-events-none absolute bottom-0 left-0 hidden h-auto w-[300px] opacity-80 md:block xl:w-[360px] [mask-image:linear-gradient(to_right,black_60%,transparent)]" />
-      <Image src="/images/skyline-right.webp" alt="" width={507} height={321} className="pointer-events-none absolute right-0 bottom-0 hidden h-auto w-[265px] opacity-80 md:block xl:w-[318px] [mask-image:linear-gradient(to_left,black_60%,transparent)]" />
       <div className="relative mx-auto max-w-[1160px] px-5">
         <SectionHeading id="categories-title" title="Popular Legal Problems" sub="Choose the category that matches your issue" />
         <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:mt-8 xl:grid-cols-4">
@@ -88,11 +86,21 @@ const STEPS = [
 
 export function HowItWorks() {
   return (
-    <section aria-labelledby="how-it-works" className="relative py-8 lg:py-10">
+    <section aria-labelledby="how-it-works" className="relative pb-8 lg:pb-10">
+      {/* Mint band behind the heading, ending just under the subtitle; the skyline halves stand on its bottom edge either
+          side of the heading (from 1280px, where they clear the heading's side lines). */}
+      <div className="relative bg-linear-to-b from-white to-mint pt-8 pb-5 lg:pt-10 lg:pb-6">
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 mx-auto hidden max-w-[1440px] xl:block">
+          <Image src="/images/skyline-left.webp" alt="" width={574} height={321} className="absolute bottom-0 left-0 h-[160px] w-auto opacity-80 [mask-image:linear-gradient(to_right,black_50%,transparent),linear-gradient(to_bottom,transparent,black_40%)] [mask-composite:intersect]" />
+          <Image src="/images/skyline-right.webp" alt="" width={507} height={321} className="absolute right-0 bottom-0 h-[160px] w-auto opacity-80 [mask-image:linear-gradient(to_left,black_50%,transparent),linear-gradient(to_bottom,transparent,black_40%)] [mask-composite:intersect]" />
+        </div>
+        <div className="relative mx-auto max-w-[1160px] px-5">
+          <SectionHeading id="how-it-works" title="How WakeelConnect Works?" sub="Get legal help in just 3 simple steps." />
+        </div>
+      </div>
       <div className="mx-auto max-w-[1160px] px-5">
-        <SectionHeading id="how-it-works" title="How WakeelConnect Works?" sub="Get legal help in just 3 simple steps." />
         {/* Same card language as the rest of the page: white bordered cards, round mint icon, carousel-style arrow chips. */}
-        <ol className="mt-6 grid gap-4 md:grid-cols-3 lg:mt-8 lg:gap-6">
+        <ol className="mt-5 grid gap-4 md:grid-cols-3 lg:mt-6 lg:gap-6">
           {STEPS.map((s, i) => (
             <li key={s.n} className="relative flex flex-col rounded-2xl border border-line bg-white p-6 shadow-soft transition-shadow hover:shadow-card">
               <div className="flex items-start justify-between">
