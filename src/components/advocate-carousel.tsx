@@ -52,28 +52,35 @@ export function AdvocateCarousel({ advocates }: { advocates: Advocate[] }) {
   );
 
   return (
-    <div className="mt-8 lg:mt-10">
+    <div className="mt-6 lg:mt-8">
       {/* At desktop the arrows sit outside the cards, as in the mockup; on smaller screens they sit beside the dots. */}
       <div className="relative">
         <span className="absolute top-1/2 -left-12 z-10 hidden -translate-y-1/2 xl:block">{prevButton}</span>
         <ul ref={track} className="flex snap-x snap-mandatory gap-4 overflow-x-auto overflow-y-hidden overscroll-x-contain scroll-smooth py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {advocates.map((a) => (
-            <li key={a.name} className="w-[267px] shrink-0 snap-start xl:w-[calc((100%-48px)/4)]">
-              <Link href="/find-a-lawyer" className="flex h-full gap-4 rounded-2xl border border-line bg-white p-2.5 shadow-soft hover:shadow-card">
-                <Image src={a.photo} alt={a.name} width={174} height={222} quality={75} className="h-[111px] w-[87px] shrink-0 rounded-lg object-cover object-top" />
-                <span className="flex min-w-0 flex-col gap-1 py-1">
-                  <span className="font-heading text-sm font-bold text-ink">{a.name}</span>
-                  <span className="text-xs text-muted">{a.area}</span>
-                  <span className="flex items-center gap-1 text-xs text-body">
-                    <StarIcon size={15} className="text-gold" />
-                    <b className="font-bold text-ink">{a.rating}</b> ({a.reviews} reviews)
+            <li key={a.name} className="w-[260px] shrink-0 snap-start xl:w-[calc((100%-48px)/4)]">
+              <Link href="/find-a-lawyer" className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-soft transition-shadow hover:shadow-card">
+                <span className="relative block h-[230px] overflow-hidden bg-mint">
+                  <Image src={a.photo} alt={a.name} fill sizes="(min-width: 1280px) 268px, 260px" className="object-cover object-[50%_22%] transition-transform duration-300 group-hover:scale-[1.04]" />
+                  <span className="absolute top-3 left-3 inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-xs font-semibold text-brand shadow-soft">
+                    <CheckIcon size={14} /> Verified
                   </span>
-                  <span className="flex items-center gap-1 text-xs text-body">
-                    <LocationOnIcon size={15} className="text-brand" />
-                    {a.city}
+                </span>
+                <span className="flex flex-1 flex-col gap-1.5 p-4">
+                  <span className="font-heading text-base font-bold text-ink">{a.name}</span>
+                  <span className="text-sm font-medium text-brand">{a.area}</span>
+                  <span className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-body">
+                    <span className="flex items-center gap-1">
+                      <StarIcon size={16} className="text-gold" />
+                      <b className="font-bold text-ink">{a.rating}</b> ({a.reviews})
+                    </span>
+                    <span className="flex items-center gap-1">
+                      <LocationOnIcon size={16} className="text-brand" />
+                      {a.city}
+                    </span>
                   </span>
-                  <span className="mt-0.5 inline-flex items-center gap-1 self-start rounded-full bg-mint px-2 py-0.5 text-[11px] font-semibold text-brand">
-                    <CheckIcon size={13} /> Verified
+                  <span className="mt-auto inline-flex items-center gap-1.5 pt-3 font-heading text-sm font-bold text-brand">
+                    View Profile <ArrowForwardIcon size={16} className="transition-transform group-hover:translate-x-0.5" />
                   </span>
                 </span>
               </Link>
@@ -82,7 +89,7 @@ export function AdvocateCarousel({ advocates }: { advocates: Advocate[] }) {
         </ul>
         <span className="absolute top-1/2 -right-12 z-10 hidden -translate-y-1/2 xl:block">{nextButton}</span>
       </div>
-      <div className="mt-5 flex items-center justify-center gap-3">
+      <div className="mt-4 flex items-center justify-center gap-3">
         <span className="xl:hidden">{prevButton}</span>
         <span className="flex gap-1.5" aria-hidden>
           {Array.from({ length: pages }, (_, i) => (
