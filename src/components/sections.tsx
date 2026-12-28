@@ -92,22 +92,22 @@ export function HowItWorks() {
     <section aria-labelledby="how-it-works" className="relative py-8 lg:py-10">
       <div className="mx-auto max-w-[1160px] px-5">
         <SectionHeading id="how-it-works" title="How WakeelConnect Works?" sub="Get legal help in just 3 simple steps." />
-        <ol className="mt-6 flex flex-col items-stretch gap-4 lg:mt-8 lg:flex-row lg:items-center lg:gap-0">
+        {/* Same card language as the rest of the page: white bordered cards, round mint icon, carousel-style arrow chips. */}
+        <ol className="mt-6 grid gap-4 md:grid-cols-3 lg:mt-8 lg:gap-6">
           {STEPS.map((s, i) => (
-            <li key={s.n} className="contents">
-              <div className="flex flex-1 items-center gap-4 rounded-2xl border border-line bg-white p-3 pr-5 shadow-soft lg:max-w-[333px]">
-                <span className="flex size-16 shrink-0 items-center justify-center rounded-full bg-mint text-brand">{s.icon}</span>
-                <span>
-                  <span className="flex items-center gap-2.5">
-                    <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-brand font-heading text-xs font-bold text-white">{s.n}</span>
-                    <span className="font-heading text-base font-bold text-ink">{s.title}</span>
-                  </span>
-                  <span className="mt-1.5 block pl-[34px] text-sm leading-5 text-body">{s.text}</span>
-                </span>
+            <li key={s.n} className="relative flex flex-col rounded-2xl border border-line bg-white p-6 shadow-soft transition-shadow hover:shadow-card">
+              <div className="flex items-start justify-between">
+                <span className="flex size-16 items-center justify-center rounded-full bg-mint text-brand">{s.icon}</span>
+                <span aria-hidden className="font-heading text-[44px] leading-none font-extrabold text-mint-strong">{String(s.n).padStart(2, "0")}</span>
               </div>
+              <h3 className="mt-5 font-heading text-lg font-bold text-ink">
+                <span className="sr-only">Step {s.n}: </span>
+                {s.title}
+              </h3>
+              <p className="mt-1.5 text-sm leading-6 text-body">{s.text}</p>
               {i < STEPS.length - 1 && (
-                <span aria-hidden className="hidden flex-1 justify-center text-brand lg:flex lg:max-w-[58px]">
-                  <ArrowForwardIcon size={22} />
+                <span aria-hidden className="absolute top-1/2 -right-[22px] z-10 hidden size-9 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-white text-brand shadow-soft lg:flex">
+                  <ArrowForwardIcon size={18} />
                 </span>
               )}
             </li>
