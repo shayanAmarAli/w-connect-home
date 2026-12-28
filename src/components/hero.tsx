@@ -2,8 +2,8 @@ import Image from "next/image";
 import { CitySelect } from "./city-select";
 import { ArrowForwardIcon, GavelIcon, LocationOnIcon, SearchIcon } from "./icons";
 
-// Hero: headline, intro and search on the left; courthouse, scales and gavel photo on the right (square source,
-// focused slightly below centre so the gavel and desk stay in view when the box is wider than tall).
+// Hero: headline, intro and search on the left; courthouse photo on the right (4:3 source, focused slightly below
+// centre so the entrance and steps stay in view when the box is wider than tall).
 const CITIES = ["Lahore", "Karachi", "Islamabad", "Rawalpindi"];
 
 export function Hero() {
@@ -46,7 +46,7 @@ export function Hero() {
       <div className="relative -mt-6 h-56 sm:h-72 lg:absolute lg:top-0 lg:right-0 lg:mt-0 lg:h-full lg:w-[534px] xl:w-[45%] 2xl:right-[max(0px,calc((100%-1600px)/2))] 2xl:w-[720px]">
         <Image
           src="/images/header_image.jpeg"
-          alt="Courthouse with scales of justice and a gavel on law books"
+          alt="Sandstone courthouse with a columned entrance"
           fill
           preload
           sizes="(min-width: 1536px) 720px, (min-width: 1280px) 45vw, (min-width: 1024px) 534px, 100vw"
