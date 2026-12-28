@@ -311,7 +311,9 @@ export function CtaBanner() {
   return (
     <section className="bg-white px-5 pt-2 pb-12">
       <div className="relative mx-auto flex max-w-[1240px] flex-col items-start gap-5 overflow-hidden rounded-[40px] bg-linear-to-r from-cta-light to-cta px-8 py-7 sm:flex-row sm:items-center sm:px-14 lg:py-8">
-        <Image src="/images/cta-court.jpg" alt="" width={321} height={107} className="pointer-events-none absolute top-0 right-0 hidden h-full w-auto object-cover [mask-image:linear-gradient(to_right,transparent,black_35%)] lg:block" />
+        <span aria-hidden className="pointer-events-none absolute inset-y-0 right-0 hidden w-[440px] [mask-image:linear-gradient(to_right,transparent,black_40%)] lg:block">
+          <Image src="/images/cta-court.webp" alt="" fill sizes="440px" className="object-cover object-[60%_62%]" />
+        </span>
         <BalanceIcon size={52} className="relative shrink-0 text-white" />
         <div className="relative flex-1">
           <h2 className="font-heading text-2xl font-extrabold text-white sm:text-[28px]">Get Expert Legal Help Today</h2>
