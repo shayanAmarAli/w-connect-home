@@ -9,7 +9,7 @@ const CITIES = ["Lahore", "Karachi", "Islamabad", "Rawalpindi"];
 export function Hero() {
   // No overflow-hidden on this section: the city list must be able to drop over the section below.
   return (
-    <section className="relative bg-linear-to-b from-[#f4f9fd] to-white">
+    <section className="relative bg-linear-to-b from-white via-[#f4f9fd] via-35% to-white">
       {/* Layered mint waves rising from the bottom-left corner, behind the text and search; they run 48px past the
           bottom so the categories section's curved top edge (painted over them) has no gap at the corner. */}
       <svg aria-hidden viewBox="0 0 600 240" preserveAspectRatio="none" className="pointer-events-none absolute -bottom-12 left-0 hidden h-[calc(46%+48px)] w-[48%] lg:block">
@@ -49,8 +49,9 @@ export function Hero() {
         </div>
       </div>
 
-      {/* Desktop: the photo fills the right edge and fades into the page on its left, as in the mockup. */}
-      <div className="relative -mt-6 h-56 sm:h-72 lg:absolute lg:top-0 lg:right-0 lg:mt-0 lg:h-full lg:w-[534px] xl:w-[45%] 2xl:right-[max(0px,calc((100%-1600px)/2))] 2xl:w-[720px]">
+      {/* Desktop: the photo fills the right edge and fades into the page on its left, as in the mockup. It runs 48px past
+          the hero's bottom (offset by -mb-12) so the categories section's curved top covers its straight bottom edge. */}
+      <div className="relative -mt-6 -mb-12 h-[272px] sm:h-[336px] lg:absolute lg:top-0 lg:right-0 lg:-bottom-12 lg:mt-0 lg:mb-0 lg:h-auto lg:w-[534px] xl:w-[45%] 2xl:right-[max(0px,calc((100%-1600px)/2))] 2xl:w-[720px]">
         <Image
           src="/images/header_image.jpeg"
           alt="Sandstone courthouse with a columned entrance"
@@ -62,7 +63,7 @@ export function Hero() {
       </div>
 
       {/* Green swoosh down the right edge, continuing the header's corner (site-header.tsx), with a mint band inside it. */}
-      <svg aria-hidden viewBox="0 0 140 600" preserveAspectRatio="none" className="pointer-events-none absolute top-0 right-0 hidden h-full w-[140px] xl:block">
+      <svg aria-hidden viewBox="0 0 140 600" preserveAspectRatio="none" className="pointer-events-none absolute top-0 right-0 -bottom-12 hidden w-[140px] xl:block">
         <defs>
           <linearGradient id="swoosh-hero" gradientUnits="userSpaceOnUse" x1="68" x2="140" y1="0" y2="0">
             <stop offset="0" stopColor="#1d7a55" />

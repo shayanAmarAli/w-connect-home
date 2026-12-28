@@ -14,7 +14,7 @@ const NAV = [
 
 export function SiteHeader() {
   return (
-    <header className="relative z-20 bg-white/90 shadow-[0_1px_0_0_rgb(20_43_60/0.06)] backdrop-blur-md">
+    <header className="relative z-20 bg-white/90 backdrop-blur-md">
       {/* Top of the green swoosh that continues down the hero's right edge (hero.tsx); same 72px width where they meet. */}
       <svg aria-hidden viewBox="0 0 72 68" preserveAspectRatio="none" className="pointer-events-none absolute top-0 right-0 hidden h-full w-[72px] xl:block">
         <defs>
