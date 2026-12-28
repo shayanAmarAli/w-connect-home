@@ -7,7 +7,6 @@ import {
   ArrowForwardIcon,
   BalanceIcon,
   BoltIcon,
-  CheckIcon,
   CalendarMonthIcon,
   ExpandMoreIcon,
   FormatQuoteIcon,
@@ -53,8 +52,8 @@ const CATEGORIES = [
 export function Categories() {
   return (
     <section aria-labelledby="categories-title" className="relative -mt-6 overflow-hidden rounded-t-[48px] bg-white pt-10 pb-12 sm:rounded-t-[50%_48px] lg:pt-12 lg:pb-14">
-      <Image src="/images/skyline-left.jpg" alt="" width={322} height={115} className="pointer-events-none absolute bottom-0 left-0 hidden w-[322px] opacity-80 mix-blend-multiply md:block [mask-image:linear-gradient(to_right,black_55%,transparent),linear-gradient(to_bottom,transparent,black_35%,black_70%,transparent)] [mask-composite:intersect]" />
-      <Image src="/images/skyline-right.jpg" alt="" width={320} height={115} className="pointer-events-none absolute right-0 bottom-0 hidden w-[320px] opacity-80 mix-blend-multiply md:block [mask-image:linear-gradient(to_left,black_55%,transparent),linear-gradient(to_bottom,transparent,black_35%,black_70%,transparent)] [mask-composite:intersect]" />
+      <Image src="/images/skyline-left.webp" alt="" width={574} height={321} className="pointer-events-none absolute bottom-0 left-0 hidden h-auto w-[300px] opacity-80 md:block xl:w-[360px] [mask-image:linear-gradient(to_right,black_60%,transparent)]" />
+      <Image src="/images/skyline-right.webp" alt="" width={507} height={321} className="pointer-events-none absolute right-0 bottom-0 hidden h-auto w-[265px] opacity-80 md:block xl:w-[318px] [mask-image:linear-gradient(to_left,black_60%,transparent)]" />
       <div className="relative mx-auto max-w-[1160px] px-5">
         <SectionHeading id="categories-title" title="Popular Legal Problems" sub="Choose the category that matches your issue" />
         <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:mt-8 xl:grid-cols-4">
@@ -170,33 +169,6 @@ export function WhyChoose() {
 }
 
 const CHECKS = ["Identity Verification", "Professional Credentials", "Client Reviews", "Regulatory Compliance"];
-const LINES = ["w-full", "w-4/5", "w-11/12", "w-3/5"];
-
-// Checklist-and-shield illustration drawn with the site's own icons (crisp at any size), replacing the mockup crop.
-function VerificationArt() {
-  return (
-    <div aria-hidden className="relative mx-auto h-[210px] w-[260px]">
-      <BalanceIcon size={170} className="absolute bottom-0 -left-3 text-brand/10" />
-      <div className="absolute top-5 right-7 w-[168px] rotate-[-4deg] rounded-2xl border border-line bg-white px-4 pt-7 pb-5 shadow-card">
-        <span className="absolute -top-3 left-1/2 h-6 w-16 -translate-x-1/2 rounded-lg bg-brand shadow-soft" />
-        <span className="absolute -top-[18px] left-1/2 size-3 -translate-x-1/2 rounded-full border-[3px] border-brand bg-white" />
-        <ul className="flex flex-col gap-3">
-          {LINES.map((w) => (
-            <li key={w} className="flex items-center gap-2.5">
-              <span className="flex size-5 shrink-0 items-center justify-center rounded-md bg-mint text-brand">
-                <CheckIcon size={15} />
-              </span>
-              <span className={`h-2 rounded-full bg-mint-strong ${w}`} />
-            </li>
-          ))}
-        </ul>
-      </div>
-      <span className="absolute right-0 bottom-1 flex size-[76px] items-center justify-center rounded-full bg-brand text-white shadow-card ring-8 ring-white">
-        <VerifiedUserIcon size={40} />
-      </span>
-    </div>
-  );
-}
 
 export function Verification() {
   return (
@@ -204,7 +176,7 @@ export function Verification() {
       <div className="mx-auto max-w-[1160px] px-5">
         <div className="relative grid items-center gap-10 overflow-hidden rounded-3xl bg-band p-6 sm:p-8 lg:grid-cols-[260px_1fr] xl:grid-cols-[260px_1fr_300px] xl:gap-12">
           <div aria-hidden className="pointer-events-none absolute -top-24 -right-24 size-72 rounded-full bg-mint" />
-          <VerificationArt />
+          <Image src="/images/verification.webp" alt="" width={622} height={595} className="relative mx-auto h-auto w-[240px] lg:w-full" />
           <div className="relative flex flex-col items-start">
             <h2 id="verification-title" className="font-heading text-2xl font-extrabold tracking-[-0.01em] text-navy sm:text-[25px]">Advocate Verification Process</h2>
             <p className="mt-1 text-[15px] text-body">Your trust is our priority</p>
