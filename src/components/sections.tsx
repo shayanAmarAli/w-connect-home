@@ -87,12 +87,12 @@ const STEPS = [
 export function HowItWorks() {
   return (
     <section aria-labelledby="how-it-works" className="relative pb-8 lg:pb-10">
-      {/* Mint band behind the heading, ending just under the subtitle; the skyline halves stand on its bottom edge either
-          side of the heading (from 1280px, where they clear the heading's side lines). */}
-      <div className="relative bg-linear-to-b from-white to-mint pt-8 pb-5 lg:pt-10 lg:pb-6">
+      {/* Mint band behind the heading that fades back to white under the subtitle, with the skyline halves either side of
+          the heading (from 1280px, where they clear the heading's side lines). Every edge fades, so no line shows. */}
+      <div className="relative bg-linear-to-b from-white via-mint via-75% to-white pt-8 pb-5 lg:pt-10 lg:pb-6">
         <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 mx-auto hidden max-w-[1440px] xl:block">
-          <Image src="/images/skyline-left.webp" alt="" width={574} height={321} className="absolute bottom-0 left-0 h-[160px] w-auto opacity-80 [mask-image:linear-gradient(to_right,black_50%,transparent),linear-gradient(to_bottom,transparent,black_40%)] [mask-composite:intersect]" />
-          <Image src="/images/skyline-right.webp" alt="" width={507} height={321} className="absolute right-0 bottom-0 h-[160px] w-auto opacity-80 [mask-image:linear-gradient(to_left,black_50%,transparent),linear-gradient(to_bottom,transparent,black_40%)] [mask-composite:intersect]" />
+          <Image src="/images/skyline-left.webp" alt="" width={574} height={321} className="absolute bottom-0 left-0 h-[160px] w-auto opacity-80 [mask-image:linear-gradient(to_right,black_50%,transparent),linear-gradient(to_bottom,transparent,black_40%,black_82%,transparent)] [mask-composite:intersect]" />
+          <Image src="/images/skyline-right.webp" alt="" width={507} height={321} className="absolute right-0 bottom-0 h-[160px] w-auto opacity-80 [mask-image:linear-gradient(to_left,black_50%,transparent),linear-gradient(to_bottom,transparent,black_40%,black_82%,transparent)] [mask-composite:intersect]" />
         </div>
         <div className="relative mx-auto max-w-[1160px] px-5">
           <SectionHeading id="how-it-works" title="How WakeelConnect Works?" sub="Get legal help in just 3 simple steps." />
@@ -135,7 +135,7 @@ const ADVOCATES = [
 export function FeaturedAdvocates() {
   return (
     <section aria-labelledby="advocates-title" className="relative overflow-hidden bg-white py-8 lg:py-10">
-      <div aria-hidden className="pointer-events-none absolute -top-24 -right-40 h-[520px] w-[480px] rounded-full bg-linear-to-bl from-[#c4e0cf] from-10% via-mint via-55% to-transparent blur-md" />
+      <div aria-hidden className="pointer-events-none absolute -top-24 -right-40 h-[520px] w-[480px] rounded-full bg-linear-to-bl from-[#c4e0cf] from-10% via-mint via-55% to-transparent blur-md [mask-image:linear-gradient(to_bottom,transparent_18%,black_45%,black_75%,transparent)]" />
       <div className="relative mx-auto max-w-[1160px] px-5">
         <SectionHeading id="advocates-title" title="Featured Verified Advocates" sub="Trusted professionals, ready to help you" />
         <AdvocateCarousel advocates={ADVOCATES} />
