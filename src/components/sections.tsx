@@ -127,7 +127,7 @@ const ADVOCATES = [
 export function FeaturedAdvocates() {
   return (
     <section aria-labelledby="advocates-title" className="relative overflow-hidden bg-white py-8 lg:py-10">
-      <div aria-hidden className="pointer-events-none absolute -top-10 -right-24 size-80 rounded-full bg-mint" />
+      <div aria-hidden className="pointer-events-none absolute -top-24 -right-40 h-[520px] w-[480px] rounded-full bg-linear-to-bl from-[#c4e0cf] from-10% via-mint via-55% to-transparent blur-md" />
       <div className="relative mx-auto max-w-[1160px] px-5">
         <SectionHeading id="advocates-title" title="Featured Verified Advocates" sub="Trusted professionals, ready to help you" />
         <AdvocateCarousel advocates={ADVOCATES} />

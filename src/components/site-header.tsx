@@ -15,7 +15,17 @@ const NAV = [
 export function SiteHeader() {
   return (
     <header className="relative z-20 bg-white/90 shadow-[0_1px_0_0_rgb(20_43_60/0.06)] backdrop-blur-md">
-      <div className="mx-auto flex h-[68px] max-w-[1160px] items-center justify-between gap-4 px-5">
+      {/* Top of the green swoosh that continues down the hero's right edge (hero.tsx); same 72px width where they meet. */}
+      <svg aria-hidden viewBox="0 0 72 68" preserveAspectRatio="none" className="pointer-events-none absolute top-0 right-0 hidden h-full w-[72px] xl:block">
+        <defs>
+          <linearGradient id="swoosh-header" gradientUnits="userSpaceOnUse" x1="0" x2="72" y1="0" y2="0">
+            <stop offset="0" stopColor="#1d7a55" />
+            <stop offset="1" stopColor="#02533c" />
+          </linearGradient>
+        </defs>
+        <path d="M52,0 H72 V68 H0 C0,36 30,8 52,0 Z" fill="url(#swoosh-header)" />
+      </svg>
+      <div className="relative mx-auto flex h-[68px] max-w-[1160px] items-center justify-between gap-4 px-5">
         <div className="flex items-center gap-6">
           <Link href="/" aria-label="WakeelConnect home" className="shrink-0">
             <Image src="/images/wakeel-connect-logo.png" alt="WakeelConnect" width={155} height={50} preload className="h-auto w-[132px] sm:w-[155px]" />

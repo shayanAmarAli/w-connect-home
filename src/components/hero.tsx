@@ -10,6 +10,13 @@ export function Hero() {
   // No overflow-hidden on this section: the city list must be able to drop over the section below.
   return (
     <section className="relative bg-linear-to-b from-[#f4f9fd] to-white">
+      {/* Layered mint waves rising from the bottom-left corner, behind the text and search; they run 48px past the
+          bottom so the categories section's curved top edge (painted over them) has no gap at the corner. */}
+      <svg aria-hidden viewBox="0 0 600 240" preserveAspectRatio="none" className="pointer-events-none absolute -bottom-12 left-0 hidden h-[calc(46%+48px)] w-[48%] lg:block">
+        <path d="M0,40 C140,150 360,225 600,240 H0 Z" fill="#eaf3ee" />
+        <path d="M0,120 C110,185 260,228 420,240 H0 Z" fill="#036343" fillOpacity="0.12" />
+        <path d="M0,178 C70,212 150,233 240,240 H0 Z" fill="#036343" fillOpacity="0.22" />
+      </svg>
       <div className="relative mx-auto max-w-[1160px] px-5 pt-10 pb-14 lg:min-h-[360px] lg:pt-12 lg:pb-16">
         <div className="relative z-10 max-w-[663px]">
           <h1 className="font-heading font-extrabold tracking-[-0.02em]">
@@ -53,6 +60,18 @@ export function Hero() {
           className="object-cover object-[50%_60%] lg:[mask-image:linear-gradient(to_right,transparent,black_28%)] 2xl:[mask-image:linear-gradient(to_right,transparent,black_28%,black_88%,transparent)]"
         />
       </div>
+
+      {/* Green swoosh down the right edge, continuing the header's corner (site-header.tsx), with a mint band inside it. */}
+      <svg aria-hidden viewBox="0 0 140 600" preserveAspectRatio="none" className="pointer-events-none absolute top-0 right-0 hidden h-full w-[140px] xl:block">
+        <defs>
+          <linearGradient id="swoosh-hero" gradientUnits="userSpaceOnUse" x1="68" x2="140" y1="0" y2="0">
+            <stop offset="0" stopColor="#1d7a55" />
+            <stop offset="1" stopColor="#02533c" />
+          </linearGradient>
+        </defs>
+        <path d="M0,0 H140 V600 C130,420 20,200 0,0 Z" fill="#dbeee3" fillOpacity="0.85" />
+        <path d="M68,0 H140 V600 C136,430 68,220 68,0 Z" fill="url(#swoosh-hero)" />
+      </svg>
     </section>
   );
 }
