@@ -144,8 +144,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                   <dd className="font-semibold text-ink">{s.includes}</dd>
                 </div>
               </dl>
-              {/* shortcut: no checkout backend yet, so Order Now does nothing; wire it to checkout when one exists. */}
-              <button type="button" className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand px-6 py-3 font-heading text-[15px] font-bold text-white hover:bg-brand-deep">
+              {/* shortcut: no checkout backend yet, so Order Now carries data-pending; wire it to checkout when one exists. */}
+              <button type="button" data-pending="Ordering services" className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand px-6 py-3 font-heading text-[15px] font-bold text-white hover:bg-brand-deep">
                 Order Now <ArrowForwardIcon size={18} />
               </button>
               <p className="mt-4 flex gap-2 rounded-2xl bg-mint p-4 text-[13px] leading-5 text-body">
