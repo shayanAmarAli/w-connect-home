@@ -2,17 +2,19 @@ import Image from "next/image";
 import Link from "next/link";
 import { ExpandMoreIcon, HomeIcon, LanguageIcon, SendIcon } from "./icons";
 
-// Header from the mockup: logo (from the Wakeel Connect site) | nav with Home active | language, Login, Post a Brief.
-// Pages other than Home don't exist yet, so those links point at planned URLs.
+// Header from the mockup: logo (from the Wakeel Connect site) | nav with the current section underlined | language, Login,
+// Post a Brief.
 const NAV = [
-  { label: "Find a Lawyer", href: "/find-a-lawyer", menu: true },
-  { label: "Our Services", href: "/services", menu: true },
-  { label: "How It Works", href: "#how-it-works" },
-  { label: "About Us", href: "/about" },
-  { label: "Blogs", href: "/blogs" },
-];
+  { key: "find-a-lawyer", label: "Find a Lawyer", href: "/find-a-lawyer", menu: true },
+  { key: "services", label: "Our Services", href: "/services", menu: true },
+  { key: "how-it-works", label: "How It Works", href: "/how-it-works" },
+  { key: "about", label: "About Us", href: "/about" },
+  { key: "blogs", label: "Blogs", href: "/blogs" },
+] as const;
 
-export function SiteHeader() {
+export type NavKey = "home" | (typeof NAV)[number]["key"] | "none";
+
+export function SiteHeader({ active = "home" }: { active?: NavKey }) {
   return (
     <header className="relative z-20 bg-white">
       {/* Top of the green swoosh that continues down the hero's right edge (hero.tsx); same 72px width where they meet. */}
@@ -32,17 +34,21 @@ export function SiteHeader() {
           </Link>
           <span aria-hidden className="hidden h-9 w-px bg-line xl:block" />
           <nav aria-label="Main" className="hidden items-center gap-5 xl:flex">
-            <Link href="/" aria-current="page" className="relative flex items-center gap-1.5 py-2 text-[13px] font-semibold whitespace-nowrap text-brand">
+            <Link href="/" aria-current={active === "home" ? "page" : undefined} className={`relative flex items-center gap-1.5 py-2 text-[13px] whitespace-nowrap ${active === "home" ? "font-semibold text-brand" : "font-medium text-ink hover:text-brand"}`}>
               <HomeIcon size={18} />
               Home
-              <span aria-hidden className="absolute inset-x-0 -bottom-1.5 h-0.5 rounded-full bg-brand" />
+              {active === "home" && <span aria-hidden className="absolute inset-x-0 -bottom-1.5 h-0.5 rounded-full bg-brand" />}
             </Link>
-            {NAV.map((item) => (
-              <Link key={item.label} href={item.href} className="flex items-center gap-0.5 text-[13px] font-medium whitespace-nowrap text-ink hover:text-brand">
-                {item.label}
-                {item.menu && <ExpandMoreIcon size={16} />}
-              </Link>
-            ))}
+            {NAV.map((item) => {
+              const current = item.key === active;
+              return (
+                <Link key={item.label} href={item.href} aria-current={current ? "page" : undefined} className={`relative flex items-center gap-0.5 py-2 text-[13px] whitespace-nowrap ${current ? "font-semibold text-brand" : "font-medium text-ink hover:text-brand"}`}>
+                  {item.label}
+                  {"menu" in item && item.menu && <ExpandMoreIcon size={16} />}
+                  {current && <span aria-hidden className="absolute inset-x-0 -bottom-1.5 h-0.5 rounded-full bg-brand" />}
+                </Link>
+              );
+            })}
           </nav>
         </div>
 
@@ -76,9 +82,15 @@ export function SiteHeader() {
               </svg>
             </summary>
             <nav aria-label="Main" className="absolute top-full right-0 mt-3 flex w-56 flex-col gap-1 rounded-2xl border border-line bg-white p-2 shadow-card">
-              <Link href="/" aria-current="page" className="rounded-xl bg-mint px-4 py-2.5 text-sm font-semibold text-brand">Home</Link>
-              {NAV.map((item) => (
-                <Link key={item.label} href={item.href} className="rounded-xl px-4 py-2.5 text-sm font-medium text-ink hover:bg-mint">{item.label}</Link>
+              {[{ key: "home", label: "Home", href: "/" }, ...NAV].map((item) => (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  aria-current={item.key === active ? "page" : undefined}
+                  className={`rounded-xl px-4 py-2.5 text-sm ${item.key === active ? "bg-mint font-semibold text-brand" : "font-medium text-ink hover:bg-mint"}`}
+                >
+                  {item.label}
+                </Link>
               ))}
               <Link href="/login" className="rounded-xl px-4 py-2.5 text-sm font-medium text-ink hover:bg-mint sm:hidden">Login</Link>
             </nav>
