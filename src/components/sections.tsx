@@ -126,10 +126,10 @@ export function HowItWorks() {
 }
 
 const ADVOCATES = [
-  { name: "Ali Raza Khan", area: "Property & Civil Law", rating: "4.8", reviews: 220, city: "Lahore", photo: "/images/advocate-1.jpg" },
-  { name: "Ayesha Fatima", area: "Family Law", rating: "4.8", reviews: 280, city: "Karachi", photo: "/images/advocate-2.jpg" },
-  { name: "Usman Tariq", area: "Criminal Law", rating: "4.7", reviews: 250, city: "Islamabad", photo: "/images/advocate-3.jpg" },
-  { name: "Faisal Mahmood", area: "Tax & FBR Law", rating: "4.7", reviews: 210, city: "Rawalpindi", photo: "/images/advocate-4.jpg" },
+  { id: "ali-raza-khan", name: "Ali Raza Khan", area: "Property & Civil Law", rating: "4.8", reviews: 220, city: "Lahore", photo: "/images/advocate-1.jpg" },
+  { id: "ayesha-fatima", name: "Ayesha Fatima", area: "Family Law", rating: "4.8", reviews: 280, city: "Karachi", photo: "/images/advocate-2.jpg" },
+  { id: "usman-tariq", name: "Usman Tariq", area: "Criminal Law", rating: "4.7", reviews: 250, city: "Islamabad", photo: "/images/advocate-3.jpg" },
+  { id: "faisal-mahmood", name: "Faisal Mahmood", area: "Tax & FBR Law", rating: "4.7", reviews: 210, city: "Rawalpindi", photo: "/images/advocate-4.jpg" },
 ];
 
 export function FeaturedAdvocates() {

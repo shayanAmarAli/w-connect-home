@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ArrowBackIcon, ArrowForwardIcon, CheckIcon, LocationOnIcon, StarIcon } from "./icons";
 
-type Advocate = { name: string; area: string; rating: string; reviews: number; city: string; photo: string };
+type Advocate = { id: string; name: string; area: string; rating: string; reviews: number; city: string; photo: string };
 
 // Horizontal scroll-snap row with prev/next buttons and one dot per scroll position. Only the x axis scrolls (overflow-x
 // alone would make y scrollable too), and the scrollbar is hidden in every browser; swipe or use the arrows. With the four advocates in the
@@ -59,7 +59,7 @@ export function AdvocateCarousel({ advocates }: { advocates: Advocate[] }) {
         <ul ref={track} className="flex snap-x snap-mandatory gap-4 overflow-x-auto overflow-y-hidden overscroll-x-contain scroll-smooth py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {advocates.map((a) => (
             <li key={a.name} className="w-[260px] shrink-0 snap-start xl:w-[calc((100%-48px)/4)]">
-              <Link href="/find-a-lawyer" className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-soft transition-shadow hover:shadow-card">
+              <Link href={`/lawyers/${a.id}`} className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-soft transition-shadow hover:shadow-card">
                 <span className="relative block h-[230px] overflow-hidden bg-mint">
                   <Image src={a.photo} alt={a.name} fill sizes="(min-width: 1280px) 268px, 260px" className="object-cover object-[50%_22%] transition-transform duration-300 group-hover:scale-[1.04]" />
                   <span className="absolute top-3 left-3 inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-xs font-semibold text-brand shadow-soft">
