@@ -1,11 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
+import { HeroCorner, HeroWaves } from "../hero-patterns";
 import { ArrowForwardIcon, HeadsetMicIcon, VerifiedUserIcon } from "../icons";
 
 // Shared parts of the website's inner pages (screens 01–11), in the homepage's style.
 
 // Page hero: pill, two-tone H1, intro and optional content (e.g. a search bar) on the left; a photo on the right that fades
-// into the page, ending in a soft wave. `crumbs` adds a breadcrumb above the pill.
+// into the page, ending in a soft wave. Same corner bands and bottom-left waves as the homepage hero. `crumbs` adds a
+// breadcrumb above the pill.
 export function PageHero({
   pill,
   title,
@@ -30,6 +32,8 @@ export function PageHero({
       <div className="absolute inset-y-0 right-0 hidden w-[52%] lg:block">
         <Image src={image} alt={imageAlt} fill preload sizes="(min-width: 1280px) 52vw, 80vw" className="object-cover object-center [mask-image:linear-gradient(to_right,transparent,black_30%)]" />
       </div>
+      <HeroCorner />
+      <HeroWaves className="bottom-0 h-[46%] w-[48%]" />
       <div className="relative mx-auto max-w-[1160px] px-5 pt-8 pb-14 lg:min-h-[400px] lg:pt-12 lg:pb-20">
         <div className="relative z-10 max-w-[620px]">
           {crumbs && (
