@@ -51,7 +51,7 @@ export function Hero() {
 
       {/* Desktop: the photo fills the right edge and fades into the page on its left, as in the mockup. It runs 48px past
           the hero's bottom (offset by -mb-12) so the categories section's curved top covers its straight bottom edge. */}
-      <div className="relative -mt-6 -mb-12 h-[272px] sm:h-[336px] lg:absolute lg:top-0 lg:right-0 lg:-bottom-12 lg:mt-0 lg:mb-0 lg:h-auto lg:w-[534px] xl:w-[45%] 2xl:right-[max(0px,calc((100%-1600px)/2))] 2xl:w-[720px]">
+      <div className="relative -mt-6 -mb-12 h-[272px] sm:h-[336px] lg:absolute lg:-top-0.5 lg:right-0 lg:-bottom-12 lg:mt-0 lg:mb-0 lg:h-auto lg:w-[534px] xl:w-[45%] 2xl:right-[max(0px,calc((100%-1600px)/2))] 2xl:w-[720px]">
         <Image
           src="/images/header_image.jpeg"
           alt="Sandstone courthouse with a columned entrance"
@@ -62,8 +62,9 @@ export function Hero() {
         />
       </div>
 
-      {/* Green swoosh down the right edge, continuing the header's corner (site-header.tsx), with a mint band inside it. */}
-      <svg aria-hidden viewBox="0 0 140 600" preserveAspectRatio="none" className="pointer-events-none absolute top-0 right-0 -bottom-12 hidden w-[140px] xl:block">
+      {/* Green swoosh down the right edge, continuing the header's corner (site-header.tsx), with a mint band inside it.
+          It and the photo start 2px under the opaque header so fractional display scaling can't open a seam at the joint. */}
+      <svg aria-hidden viewBox="0 0 140 600" preserveAspectRatio="none" className="pointer-events-none absolute -top-0.5 right-0 -bottom-12 hidden w-[140px] xl:block">
         <defs>
           <linearGradient id="swoosh-hero" gradientUnits="userSpaceOnUse" x1="68" x2="140" y1="0" y2="0">
             <stop offset="0" stopColor="#1d7a55" />
