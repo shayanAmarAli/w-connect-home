@@ -17,15 +17,16 @@ export type NavKey = "home" | (typeof NAV)[number]["key"] | "none";
 export function SiteHeader({ active = "home" }: { active?: NavKey }) {
   return (
     <header className="relative z-20 bg-white">
-      {/* Top of the green swoosh that continues down the hero's right edge (hero.tsx); same 72px width where they meet. */}
-      <svg aria-hidden viewBox="0 0 72 68" preserveAspectRatio="none" className="pointer-events-none absolute top-0 right-0 hidden h-full w-[72px] xl:block">
+      {/* The header's rounded bottom-right corner with dark green behind it; on the home page the green carries on into
+          the hero's corner bands (hero.tsx). */}
+      <svg aria-hidden viewBox="0 0 120 68" preserveAspectRatio="none" className="pointer-events-none absolute top-0 right-0 hidden h-full w-[120px] xl:block">
         <defs>
-          <linearGradient id="swoosh-header" gradientUnits="userSpaceOnUse" x1="0" x2="72" y1="0" y2="0">
+          <linearGradient id="swoosh-header" gradientUnits="userSpaceOnUse" x1="0" x2="120" y1="0" y2="0">
             <stop offset="0" stopColor="#1d7a55" />
             <stop offset="1" stopColor="#02533c" />
           </linearGradient>
         </defs>
-        <path d="M52,0 H72 V68 H0 C0,36 30,8 52,0 Z" fill="url(#swoosh-header)" />
+        <path d="M0,68 C66,68 120,30.4 120,0 V68 Z" fill="url(#swoosh-header)" />
       </svg>
       <div className="relative mx-auto flex h-[68px] max-w-[1160px] items-center justify-between gap-4 px-5">
         <div className="flex items-center gap-6">
