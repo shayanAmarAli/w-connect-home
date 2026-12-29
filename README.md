@@ -1,6 +1,32 @@
-# WakeelConnect — homepage
+# WakeelConnect — website
 
-The WakeelConnect homepage, built from the full-page mockup (the third of the three images supplied).
+The public WakeelConnect website. The homepage is built from its own full-page mockup; the other pages are built from
+screens 01–11 in `website-dashboard-design/` (see `docs/` there, including the design decisions in
+`design-variants.md`). The dashboards are a separate project, `wakeel-connect-dashboard`.
+
+| Page | Route |
+|---|---|
+| Home | `/` |
+| Find a Lawyer (01) | `/find-a-lawyer` (accepts `?q=&city=` from the homepage search) |
+| Lawyer Profile (02) | `/lawyers/[id]` |
+| Book a Consultation (03) | `/book-consultation` (accepts `?lawyer=&date=&time=&type=`) |
+| Post a Legal Brief (04) | `/post-a-brief` |
+| Our Services (05), Service detail (06) | `/services`, `/services/[slug]` |
+| How It Works (07) | `/how-it-works` |
+| About (08) | `/about` |
+| Blogs (09), Article (10) | `/blogs`, `/blogs/[slug]` |
+| Login (11) | `/login` (Sign Up and Forgot Password are not built yet) |
+
+Shared data: `src/lib/lawyers.ts`, `services.ts`, `articles.ts`. Shared page parts: `src/components/site/ui.tsx`.
+
+**Not built or not wired yet:**
+- **No backend:** sign-in, booking, brief submission, orders and the newsletter render as designed but don't submit.
+  Each is marked with a `// shortcut:` comment, and none fakes a success state.
+- **Not designed:** Sign Up, Forgot Password and `/contact`.
+- **Images:** generated with Gemini. Hero photos are in `public/images/heroes/`, article thumbnails in
+  `public/images/articles/`, the robot mascot in `public/images/mascot/`, plus `faisal-mosque.webp`. Find a Lawyer,
+  Booking and Services reuse the homepage courthouse photos. Official partner logos (JazzCash, Easypaisa, Visa,
+  Mastercard, Google, Microsoft) are still needed; they're shown as names with a generic icon.
 
 **Stack:** Next.js 16.5.3 (App Router), React 19, TypeScript, Tailwind CSS 4. No other runtime dependencies.
 
