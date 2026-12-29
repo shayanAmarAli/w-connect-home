@@ -44,7 +44,7 @@ const CATEGORIES = [
   { title: "Inheritance", sub: "Property Distribution & Succession", icon: <PlagiarismIcon size={36} /> },
   { title: "Business Matters", sub: "Agreements & Business Disputes", icon: <WorkIcon size={36} /> },
   { title: "Criminal Matters", sub: "FIR, Bail & Defence", icon: <BalanceIcon size={38} /> },
-  { title: "Tax & FBR", sub: "Tax Notices & Tax Disputes", icon: <Image src="/images/tax-icon.png" alt="" width={56} height={56} className="size-14 rounded-full" /> },
+  { title: "Tax & FBR", sub: "Tax Notices & Tax Disputes", icon: <Image src="/images/tax-icon.png" alt="" width={56} height={56} sizes="56px" className="size-14 rounded-full" /> },
   { title: "Civil Matters", sub: "Contracts & Claims", icon: <AccountBalanceIcon size={36} /> },
   { title: "More Categories", sub: "Explore More Legal Services", icon: <MoreHorizIcon size={36} /> },
 ];
@@ -184,7 +184,7 @@ export function Verification() {
       <div className="mx-auto max-w-[1160px] px-5">
         <div className="relative grid items-center gap-10 overflow-hidden rounded-3xl bg-band p-6 sm:p-8 lg:grid-cols-[260px_1fr] xl:grid-cols-[260px_1fr_300px] xl:gap-12">
           <div aria-hidden className="pointer-events-none absolute -top-24 -right-24 size-72 rounded-full bg-mint" />
-          <Image src="/images/verification.webp" alt="" width={622} height={595} className="relative mx-auto h-auto w-[240px] lg:w-full" />
+          <Image src="/images/verification.webp" alt="" width={622} height={595} sizes="(min-width: 1024px) 460px, 240px" className="relative mx-auto h-auto w-[240px] lg:w-full" />
           <div className="relative flex flex-col items-start">
             <h2 id="verification-title" className="font-heading text-2xl font-extrabold tracking-[-0.01em] text-navy sm:text-[25px]">Advocate Verification Process</h2>
             <p className="mt-1 text-[15px] text-body">Your trust is our priority</p>
@@ -249,7 +249,7 @@ export function TestimonialsFaq() {
                 </blockquote>
                 <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
                   <span className="flex items-center gap-3">
-                    <Image src={t.photo} alt="" width={88} height={88} className="size-11 rounded-full object-cover" />
+                    <Image src={t.photo} alt="" width={88} height={88} sizes="44px" className="size-11 rounded-full object-cover" />
                     <span>
                       <span className="block font-heading text-sm font-bold text-ink">{t.name}</span>
                       <span className="block text-[13px] text-muted">{t.city}</span>

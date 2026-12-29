@@ -93,7 +93,7 @@ export function LegalHelpBanner() {
     <section className="mx-auto max-w-[1160px] px-5 pb-12">
       <div className="relative grid overflow-hidden rounded-3xl bg-linear-to-r from-band to-mint md:grid-cols-[35%_1fr]">
         <div className="relative h-[180px] md:h-auto">
-          <Image src="/images/banner.webp" alt="" fill sizes="(min-width: 768px) 400px, 100vw" className="object-cover md:[mask-image:linear-gradient(to_right,black_60%,transparent)]" />
+          <Image src="/images/banner.webp" alt="" fill sizes="720px" className="object-cover md:[mask-image:linear-gradient(to_right,black_60%,transparent)]" />
         </div>
         <div className="flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
           <div>

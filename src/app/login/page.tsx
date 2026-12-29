@@ -24,7 +24,7 @@ export default function LoginPage() {
         <div className="mx-auto grid max-w-[1160px] grid-cols-1 items-stretch gap-6 px-5 py-8 lg:grid-cols-[1.35fr_1fr] lg:py-10">
           <section className="relative overflow-hidden rounded-3xl border border-line bg-linear-to-br from-mint via-white to-white">
             <div className="absolute inset-y-0 right-0 hidden w-[55%] md:block">
-              <Image src="/images/heroes/login.webp" alt="" fill preload sizes="(min-width: 1024px) 380px, 55vw" className="object-cover [mask-image:linear-gradient(to_right,transparent,black_40%)]" />
+              <Image src="/images/heroes/login.webp" alt="" fill preload sizes="(min-width: 1024px) 680px, 85vw" className="object-cover [mask-image:linear-gradient(to_right,transparent,black_40%)]" />
             </div>
             <div className="relative p-6 sm:p-8 md:max-w-[60%] lg:max-w-[64%]">
               <p className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1 text-[13px] font-semibold text-brand shadow-soft">

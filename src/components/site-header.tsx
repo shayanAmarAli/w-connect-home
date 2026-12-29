@@ -30,7 +30,7 @@ export function SiteHeader({ active = "home" }: { active?: NavKey }) {
       <div className="relative mx-auto flex h-[68px] max-w-[1160px] items-center justify-between gap-4 px-5">
         <div className="flex items-center gap-6">
           <Link href="/" aria-label="WakeelConnect home" className="shrink-0">
-            <Image src="/images/wakeel-connect-logo.png" alt="WakeelConnect" width={155} height={50} preload className="h-auto w-[132px] sm:w-[155px]" />
+            <Image src="/images/wakeel-connect-logo.png" alt="WakeelConnect" width={155} height={50} sizes="155px" preload className="h-auto w-[132px] sm:w-[155px]" />
           </Link>
           <span aria-hidden className="hidden h-9 w-px bg-line xl:block" />
           <nav aria-label="Main" className="hidden items-center gap-5 xl:flex">

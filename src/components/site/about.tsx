@@ -161,7 +161,7 @@ export function AboutTestimonials() {
             </blockquote>
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
               <span className="flex items-center gap-3">
-                <Image src={t.photo} alt="" width={88} height={88} className="size-11 rounded-full object-cover" />
+                <Image src={t.photo} alt="" width={88} height={88} sizes="44px" className="size-11 rounded-full object-cover" />
                 <span>
                   <span className="block font-heading text-sm font-bold text-ink">{t.name}</span>
                   <span className="block text-[13px] text-muted">{t.city}</span>

@@ -50,7 +50,7 @@ const STEPS = [
     icon: <GroupsIcon size={34} />,
     art: (
       <div className="flex w-full items-center gap-3 rounded-2xl border border-line bg-white p-3 text-left shadow-soft">
-        <Image src={lawyer.photo} alt="" width={160} height={160} className="size-20 shrink-0 rounded-xl object-cover" />
+        <Image src={lawyer.photo} alt="" width={160} height={160} sizes="80px" className="size-20 shrink-0 rounded-xl object-cover" />
         <div className="min-w-0">
           <span className="flex text-gold" role="img" aria-label={`Rated ${lawyer.rating} out of 5`}>
             {[0, 1, 2, 3, 4].map((i) => <StarIcon key={i} size={14} />)}

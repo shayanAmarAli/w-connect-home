@@ -25,7 +25,7 @@ export function SiteFooter() {
       <div className="mx-auto max-w-[1160px] px-5">
         <div className="flex flex-col gap-7 border-b border-white/10 py-10 lg:flex-row lg:items-center lg:justify-between">
           <Link href="/" aria-label="WakeelConnect home" className="shrink-0">
-            <Image src="/images/wakeel-connect-logo-white.png" alt="WakeelConnect" width={180} height={53} className="h-auto w-[180px]" />
+            <Image src="/images/wakeel-connect-logo-white.png" alt="WakeelConnect" width={180} height={53} sizes="180px" className="h-auto w-[180px]" />
           </Link>
           <nav aria-label="Footer" className="flex flex-wrap items-center gap-y-2 text-[13px] text-white/90">
             {LINKS.map((l, i) => (

@@ -28,7 +28,7 @@ export function PageHero({
   return (
     <section className="relative overflow-hidden bg-linear-to-b from-white via-[#f4f9fd] to-white">
       <div className="absolute inset-y-0 right-0 hidden w-[52%] lg:block">
-        <Image src={image} alt={imageAlt} fill preload sizes="52vw" className="object-cover object-center [mask-image:linear-gradient(to_right,transparent,black_30%)]" />
+        <Image src={image} alt={imageAlt} fill preload sizes="(min-width: 1280px) 52vw, 80vw" className="object-cover object-center [mask-image:linear-gradient(to_right,transparent,black_30%)]" />
       </div>
       <div className="relative mx-auto max-w-[1160px] px-5 pt-8 pb-14 lg:min-h-[400px] lg:pt-12 lg:pb-20">
         <div className="relative z-10 max-w-[620px]">
