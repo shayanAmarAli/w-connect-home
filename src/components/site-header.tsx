@@ -69,8 +69,10 @@ export function SiteHeader({ active = "home" }: { active?: NavKey }) {
           <Link href="/login" className="hidden rounded-full border-[1.5px] border-brand px-5 py-2 font-heading text-sm font-semibold whitespace-nowrap text-brand hover:bg-mint sm:inline-flex">
             Login
           </Link>
-          <Link href="/post-a-brief" className="inline-flex items-center gap-2 rounded-full bg-brand px-4 py-2 font-heading text-sm font-bold whitespace-nowrap text-white shadow-soft hover:bg-brand-deep sm:px-5">
-            Post a Brief <SendIcon size={18} className="-rotate-[25deg]" />
+          {/* Under 400px the logo, this button and the menu don't fit side by side, so the label becomes screen-reader only
+              and the button shows just its icon. */}
+          <Link href="/post-a-brief" className="inline-flex items-center gap-2 rounded-full bg-brand px-3 py-2 font-heading text-sm font-bold whitespace-nowrap text-white shadow-soft hover:bg-brand-deep min-[400px]:px-4 sm:px-5">
+            <span className="sr-only min-[400px]:not-sr-only">Post a Brief</span> <SendIcon size={18} className="-rotate-[25deg]" />
           </Link>
           {/* Below xl the nav doesn't fit, so it moves into this menu (not in the mockup). */}
           <details className="group relative xl:hidden">
