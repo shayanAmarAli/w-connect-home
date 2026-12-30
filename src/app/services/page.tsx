@@ -1,12 +1,13 @@
 import { BalanceIcon, BoltIcon, VerifiedUserIcon } from "@/components/icons";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { LegalHelpBanner, ServiceGrid, TrustStrip, WhyChooseStrip } from "@/components/site/services";
+import { LegalHelpBanner, TrustStrip, WhyChooseStrip } from "@/components/site/services";
+import { ServiceGrid } from "@/components/site/services/service-grid";
 import { PageHero } from "@/components/site/ui";
 
 export const metadata = {
   title: "Our Legal Services — WakeelConnect",
-  description: "Professional legal support for property, family, corporate, criminal, tax and other legal matters in Pakistan.",
+  description: "Fixed-fee legal services in Pakistan, ordered online and handled end to end by WakeelConnect.",
 };
 
 // Screen 05.

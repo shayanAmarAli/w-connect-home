@@ -1,11 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import { formatPKR } from "@/lib/lawyers";
-import { SERVICES } from "@/lib/services";
 import { ArrowForwardIcon, HeadsetMicIcon, LockIcon, PaidIcon, VerifiedUserIcon } from "../icons";
 import { SectionHeading } from "./ui";
 
-// Parts of Our Legal Services (05), also used by Post a Brief (04) and How It Works (07).
+// Parts of Our Legal Services (05), also used by Post a Brief (04) and How It Works (07). The catalogue grid itself is in
+// services/service-grid.tsx.
 
 // White strip of three features under a hero's intro (04, 05).
 export function TrustStrip({ items }: { items: { title: string; sub: string; icon: React.ReactNode }[] }) {
@@ -21,40 +20,6 @@ export function TrustStrip({ items }: { items: { title: string; sub: string; ico
         </li>
       ))}
     </ul>
-  );
-}
-
-export function ServiceGrid() {
-  return (
-    <section aria-labelledby="services-title" className="mx-auto max-w-[1160px] px-5 py-10 lg:py-12">
-      <div id="services-title">
-        <SectionHeading title="Explore Our Legal Services" subtitle="Choose the service you need and get expert help." />
-      </div>
-      <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {SERVICES.filter((s) => s.inCatalogue).map((s) => (
-          <li key={s.slug} className="flex flex-col rounded-2xl border border-line bg-white p-5 shadow-soft transition-shadow hover:shadow-card">
-            <div className="flex items-start gap-3">
-              <span className="flex size-14 shrink-0 items-center justify-center rounded-full bg-mint text-brand">
-                <s.icon size={30} />
-              </span>
-              <div className="min-w-0">
-                <h3 className="font-heading text-[15px] font-bold text-ink">{s.title}</h3>
-                <p className="mt-1 text-[13px] leading-[18px] text-body">{s.short}</p>
-              </div>
-            </div>
-            <div className="mt-auto flex items-center justify-between gap-2 pt-4">
-              <span className="text-xs text-muted">
-                From <span className="font-semibold text-ink">{formatPKR(s.fee)}</span>
-              </span>
-              <Link href={`/services/${s.slug}`} className="inline-flex items-center gap-1 font-heading text-[13px] font-bold text-brand hover:text-brand-deep">
-                Learn More <ArrowForwardIcon size={16} />
-                <span className="sr-only">about {s.title}</span>
-              </Link>
-            </div>
-          </li>
-        ))}
-      </ul>
-    </section>
   );
 }
 
