@@ -60,10 +60,15 @@ export async function api<T>(path: string, { method = "GET", body, token, query 
     }
     throw new ApiError(res.status, detail);
   }
-  if (res.status === 202 || res.status === 204 || res.headers.get("content-length") === "0") {
-    return (res.headers.get("content-type")?.includes("json") ? await res.json() : undefined) as T;
+  // Read as text first: an empty body (204, or a 202 with nothing to say) is "no content", and a body that isn't JSON
+  // (e.g. an HTML page from a misrouted proxy) becomes an ApiError the pages already handle, instead of a crash.
+  const text = res.status === 204 ? "" : await res.text();
+  if (!text) return undefined as T;
+  try {
+    return JSON.parse(text) as T;
+  } catch {
+    throw new ApiError(502, "The server sent an unexpected response. Please try again.");
   }
-  return (await res.json()) as T;
 }
 
 /** For pages: a 404 means "doesn't exist" (render notFound), everything else is a real failure. */
