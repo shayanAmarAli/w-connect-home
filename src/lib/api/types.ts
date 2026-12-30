@@ -106,6 +106,18 @@ export type User = {
   email?: string | null;
   photoUrl?: string | null;
   profileComplete: boolean;
+  /** Absent from older backends; treat as verified when missing so no false prompt is shown. */
+  emailVerified?: boolean;
+};
+
+/** GET /stats: public platform figures. `averageRating` is review-weighted and absent until there is a review. */
+export type PublicStats = {
+  verifiedLawyers: number;
+  citiesCovered: number;
+  averageRating?: number | null;
+  reviews: number;
+  clientsServed: number;
+  consultationsCompleted: number;
 };
 
 export type AuthResult = {
