@@ -88,8 +88,7 @@ export function BriefForm({ categories, cities, signedIn }: { categories: string
     if (!check(1)) return setStep(1);
     start(async () => {
       const res = await postBrief({ title: v.title, specialization: v.category, city: v.city, description: v.description });
-      // The create response currently omits specialization and city (null), so fall back to what was submitted.
-      if (res.ok) return setPosted({ ...res.brief, specialization: res.brief.specialization || v.category, city: res.brief.city || v.city });
+      if (res.ok) return setPosted(res.brief);
       setError(res.error);
       if (res.loginRequired) setLoggedIn(false);
     });
