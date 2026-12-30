@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 import { api, ApiError } from "@/lib/api/http";
 import type { AuthResult, LookupState } from "@/lib/api/types";
-import { clearSession, saveSession } from "@/lib/session";
+import { clearSession, saveSession, withAuth } from "@/lib/session";
 import { safeNext } from "./safe-next";
 
 // Login, signup, password reset, email verification and logout. Every input arrives from the browser, so each action
@@ -106,6 +106,16 @@ export async function verifyEmail(rawToken: string): Promise<{ verified: true } 
   try {
     await api<void>("/auth/verify-email", { method: "POST", body: { token } });
     return { verified: true };
+  } catch (e) {
+    return fail(e);
+  }
+}
+
+/** Emails the signed-in user a fresh verification link (409 = already verified, 400 = no email on the account). */
+export async function resendVerification(): Promise<{ sent: true } | Failure> {
+  try {
+    await withAuth((token) => api<void>("/me/email/verification", { method: "POST", token }));
+    return { sent: true };
   } catch (e) {
     return fail(e);
   }

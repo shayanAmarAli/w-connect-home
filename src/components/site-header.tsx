@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { getCurrentUser } from "@/lib/session";
 import { ExpandMoreIcon, HomeIcon, LanguageIcon, LogoutIcon, SendIcon } from "./icons";
 import { logOut } from "./site/auth/actions";
+import { ResendVerification } from "./site/auth/resend-verification";
 import { PersonPhoto } from "./site/person-photo";
 
 // Header from the mockup: logo (from the Wakeel Connect site) | nav with the current section underlined | language, Login
@@ -138,6 +139,7 @@ async function Account() {
         <p className="truncate px-3 pt-1.5 pb-2 text-body">
           Signed in as <span className="font-semibold text-ink">{user.email ?? name}</span>
         </p>
+        {user.emailVerified === false && <ResendVerification className="mb-1 border-b border-line pb-1.5" />}
         <form action={logOut}>
           <button type="submit" className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left font-semibold text-ink hover:bg-mint">
             <LogoutIcon size={18} /> Log out
@@ -158,6 +160,7 @@ async function MobileAccount() {
         <PersonPhoto name={name} photoUrl={user.photoUrl} px={28} className="size-7 rounded-full" />
         <span className="truncate">{name}</span>
       </p>
+      {user.emailVerified === false && <ResendVerification className="px-1 text-sm" />}
       <form action={logOut}>
         <button type="submit" className="flex w-full items-center gap-2 rounded-xl px-4 py-2.5 text-left text-sm font-medium text-ink hover:bg-mint">
           <LogoutIcon size={18} /> Log out
