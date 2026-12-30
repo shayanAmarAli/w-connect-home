@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { AdvocateCarousel } from "./advocate-carousel";
+import { Suspense } from "react";
+import { searchLawyers } from "@/lib/api/public";
+import type { LawyerView } from "@/lib/api/types";
 import {
   AccountBalanceIcon,
   ArrowCircleRightIcon,
@@ -22,6 +24,9 @@ import {
   VerifiedUserIcon,
   WorkIcon,
 } from "./icons";
+import { Carousel } from "./site/lawyers/carousel";
+import { LawyerTile } from "./site/lawyers/lawyer-card";
+import { apiErrorDetail, LoadError } from "./site/lawyers/load-error";
 
 // Homepage sections, in mockup order. Sizes are the mockup measured at a 1280px desktop width.
 
@@ -38,14 +43,16 @@ function SectionHeading({ title, sub, id }: { title: string; sub: string; id?: s
   );
 }
 
+// Each tile searches Find a Lawyer by the closest specialization name in the API's lookups (exact names: the API matches
+// them exactly). Inheritance has no specialization of its own; it is handled by property lawyers.
 const CATEGORIES = [
-  { title: "Property Issues", sub: "Land & Property Disputes", icon: <HomeIcon size={36} /> },
-  { title: "Family Matters", sub: "Divorce, Khula, Child Custody", icon: <GroupsIcon size={38} /> },
-  { title: "Inheritance", sub: "Property Distribution & Succession", icon: <PlagiarismIcon size={36} /> },
-  { title: "Business Matters", sub: "Agreements & Business Disputes", icon: <WorkIcon size={36} /> },
-  { title: "Criminal Matters", sub: "FIR, Bail & Defence", icon: <BalanceIcon size={38} /> },
-  { title: "Tax & FBR", sub: "Tax Notices & Tax Disputes", icon: <Image src="/images/tax-icon.png" alt="" width={56} height={56} sizes="56px" className="size-14 rounded-full" /> },
-  { title: "Civil Matters", sub: "Contracts & Claims", icon: <AccountBalanceIcon size={36} /> },
+  { title: "Property Issues", sub: "Land & Property Disputes", specialization: "Property & Real Estate", icon: <HomeIcon size={36} /> },
+  { title: "Family Matters", sub: "Divorce, Khula, Child Custody", specialization: "Family Law", icon: <GroupsIcon size={38} /> },
+  { title: "Inheritance", sub: "Property Distribution & Succession", specialization: "Property & Real Estate", icon: <PlagiarismIcon size={36} /> },
+  { title: "Business Matters", sub: "Agreements & Business Disputes", specialization: "Corporate & Commercial Law", icon: <WorkIcon size={36} /> },
+  { title: "Criminal Matters", sub: "FIR, Bail & Defence", specialization: "Criminal Law", icon: <BalanceIcon size={38} /> },
+  { title: "Tax & FBR", sub: "Tax Notices & Tax Disputes", specialization: "Tax Law", icon: <Image src="/images/tax-icon.png" alt="" width={56} height={56} sizes="56px" className="size-14 rounded-full" /> },
+  { title: "Civil Matters", sub: "Contracts & Claims", specialization: "Civil Law", icon: <AccountBalanceIcon size={36} /> },
   { title: "More Categories", sub: "Explore More Legal Services", icon: <MoreHorizIcon size={36} /> },
 ];
 
@@ -57,7 +64,9 @@ export function Categories() {
         <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:mt-8 xl:grid-cols-4">
           {CATEGORIES.map((c) => (
             <li key={c.title}>
-              <Link href="/find-a-lawyer" className="group flex h-full min-h-[88px] items-center gap-3 rounded-2xl border border-line bg-[#fcfcfc] p-2 pr-3.5 shadow-soft transition-shadow hover:shadow-card">
+              <Link
+                href={c.specialization ? `/find-a-lawyer?${new URLSearchParams({ specialization: c.specialization })}` : "/find-a-lawyer"}
+                className="group flex h-full min-h-[88px] items-center gap-3 rounded-2xl border border-line bg-[#fcfcfc] p-2 pr-3.5 shadow-soft transition-shadow hover:shadow-card">
                 <span className="flex size-16 shrink-0 items-center justify-center rounded-full bg-mint text-brand">{c.icon}</span>
                 <span className="min-w-0 flex-1">
                   <span className="block font-heading text-[15px] font-bold text-ink xl:whitespace-nowrap">{c.title}</span>
@@ -125,12 +134,48 @@ export function HowItWorks() {
   );
 }
 
-const ADVOCATES = [
-  { id: "ali-raza-khan", name: "Ali Raza Khan", area: "Property & Civil Law", rating: "4.8", reviews: 220, city: "Lahore", photo: "/images/advocate-1.jpg" },
-  { id: "ayesha-fatima", name: "Ayesha Fatima", area: "Family Law", rating: "4.8", reviews: 280, city: "Karachi", photo: "/images/advocate-2.jpg" },
-  { id: "usman-tariq", name: "Usman Tariq", area: "Criminal Law", rating: "4.7", reviews: 250, city: "Islamabad", photo: "/images/advocate-3.jpg" },
-  { id: "faisal-mahmood", name: "Faisal Mahmood", area: "Tax & FBR Law", rating: "4.7", reviews: 210, city: "Rawalpindi", photo: "/images/advocate-4.jpg" },
-];
+// Up to eight live lawyers: the API's recommended order, with featured lawyers moved to the front.
+async function FeaturedAdvocateList() {
+  let lawyers: LawyerView[];
+  try {
+    lawyers = (await searchLawyers({ sort: "recommended", size: 12 })).items;
+  } catch (e) {
+    return (
+      <div className="mt-6 lg:mt-8">
+        <LoadError compact title="We couldn't load advocates" detail={apiErrorDetail(e)} retryHref="/#advocates-title" />
+      </div>
+    );
+  }
+  if (!lawyers.length) {
+    return <p className="mt-6 rounded-2xl border border-line bg-band px-6 py-10 text-center text-[15px] text-body lg:mt-8">Verified advocates will appear here soon.</p>;
+  }
+  // toSorted is stable, so each group keeps the API's order.
+  const shown = lawyers.toSorted((a, b) => Number(b.featured) - Number(a.featured)).slice(0, 8);
+  return (
+    <Carousel label="advocates">
+      {shown.map((l) => (
+        <LawyerTile key={l.id} lawyer={l} />
+      ))}
+    </Carousel>
+  );
+}
+
+function FeaturedAdvocatesSkeleton() {
+  return (
+    <ul aria-hidden className="mt-6 flex gap-4 overflow-hidden py-1 lg:mt-8">
+      {[0, 1, 2, 3].map((i) => (
+        <li key={i} className="w-[260px] shrink-0 overflow-hidden rounded-2xl border border-line bg-white shadow-soft xl:w-[calc((100%-48px)/4)]">
+          <span className="block h-[230px] animate-pulse bg-mint" />
+          <span className="flex flex-col gap-2 p-4">
+            <span className="h-5 w-36 animate-pulse rounded bg-line/70" />
+            <span className="h-4 w-28 animate-pulse rounded bg-line/70" />
+            <span className="h-4 w-40 animate-pulse rounded bg-line/70" />
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export function FeaturedAdvocates() {
   return (
@@ -138,7 +183,9 @@ export function FeaturedAdvocates() {
       <div aria-hidden className="pointer-events-none absolute -top-24 -right-40 h-[520px] w-[480px] rounded-full bg-linear-to-bl from-[#c4e0cf] from-10% via-mint via-55% to-transparent blur-md [mask-image:linear-gradient(to_bottom,transparent_18%,black_45%,black_75%,transparent)]" />
       <div className="relative mx-auto max-w-[1160px] px-5">
         <SectionHeading id="advocates-title" title="Featured Verified Advocates" sub="Trusted professionals, ready to help you" />
-        <AdvocateCarousel advocates={ADVOCATES} />
+        <Suspense fallback={<FeaturedAdvocatesSkeleton />}>
+          <FeaturedAdvocateList />
+        </Suspense>
       </div>
     </section>
   );

@@ -1,14 +1,43 @@
 import Image from "next/image";
-import { CitySelect } from "./city-select";
+import { Suspense } from "react";
+import { getLookups, getOfferedSpecializations } from "@/lib/api/public";
 import { HeroCorner, HeroWaves } from "./hero-patterns";
 import { ArrowForwardIcon, GavelIcon, LocationOnIcon, SearchIcon } from "./icons";
+import { FilterForm } from "./site/lawyers/filter-form";
+import { apiErrorDetail } from "./site/lawyers/load-error";
+import { SelectField } from "./site/lawyers/search-fields";
 
 // Hero: headline, intro and search on the left; courthouse photo on the right (4:3 source, focused slightly below
 // centre so the entrance and steps stay in view when the box is wider than tall).
-const CITIES = ["Lahore", "Karachi", "Islamabad", "Rawalpindi"];
+
+// The search: a specialization lawyers offer and a city from the API's lookups, submitted to Find a Lawyer. The options
+// stream in; until then (or if they fail to load) the fields are disabled and Find a Lawyer opens unfiltered.
+function HeroSearch({ specializations = [], cities = [], placeholder }: { specializations?: string[]; cities?: string[]; placeholder?: string }) {
+  return (
+    <FilterForm role="search" className="mt-7 flex flex-col gap-3 rounded-3xl bg-white p-3 shadow-card sm:flex-row sm:items-center sm:gap-4 sm:rounded-full sm:py-2 sm:pr-2 sm:pl-6">
+      <SelectField icon={<GavelIcon size={24} className="shrink-0 text-brand" />} label="What do you need help with?" name="specialization" placeholder={placeholder ?? "All legal issues"} options={specializations} disabled={!!placeholder} className="flex-[1.3]" />
+      <span aria-hidden className="hidden h-8 w-px bg-line sm:block" />
+      <SelectField icon={<LocationOnIcon size={22} className="shrink-0 text-brand" />} label="Select City" name="city" placeholder={placeholder ?? "All cities"} options={cities} disabled={!!placeholder} />
+      <button type="submit" className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-brand px-6 py-2.5 font-heading text-[15px] font-bold whitespace-nowrap text-white hover:bg-brand-deep">
+        <SearchIcon size={20} /> Find a Lawyer <ArrowForwardIcon size={18} />
+      </button>
+    </FilterForm>
+  );
+}
+
+async function HeroSearchWithOptions() {
+  let options;
+  try {
+    options = await Promise.all([getOfferedSpecializations(), getLookups()]);
+  } catch (e) {
+    apiErrorDetail(e); // rethrows anything that isn't an API failure
+    return <HeroSearch placeholder="Unavailable right now" />;
+  }
+  const [specializations, lookups] = options;
+  return <HeroSearch specializations={specializations} cities={lookups.cities.map((c) => c.name)} />;
+}
 
 export function Hero() {
-  // No overflow-hidden on this section: the city list must be able to drop over the section below.
   return (
     <section className="relative bg-linear-to-b from-white via-[#f4f9fd] via-35% to-white">
       {/* The waves run 48px past the bottom so the categories section's curved top edge (painted over them) has no gap at
@@ -26,23 +55,9 @@ export function Hero() {
             Get trusted advice and support — all in one place.
           </p>
 
-          <form action="/find-a-lawyer" className="mt-7 flex flex-col gap-3 rounded-3xl bg-white p-3 shadow-card sm:flex-row sm:items-center sm:gap-4 sm:rounded-full sm:py-2 sm:pr-2 sm:pl-6">
-            <label className="flex min-w-0 flex-[1.3] items-center gap-3">
-              <GavelIcon size={24} className="shrink-0 text-brand" />
-              <span className="min-w-0 flex-1">
-                <span className="block font-heading text-[13px] font-bold whitespace-nowrap text-ink">What do you need help with?</span>
-                <input name="q" placeholder="e.g. Property dispute, family matter" className="w-full bg-transparent text-[11px] text-ink outline-none placeholder:text-muted" />
-              </span>
-            </label>
-            <span aria-hidden className="hidden h-8 w-px bg-line sm:block" />
-            <div className="flex min-w-0 flex-1 items-center gap-3">
-              <LocationOnIcon size={22} className="shrink-0 text-brand" />
-              <CitySelect cities={CITIES} name="city" />
-            </div>
-            <button type="submit" className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-brand px-6 py-2.5 font-heading text-[15px] font-bold whitespace-nowrap text-white hover:bg-brand-deep">
-              <SearchIcon size={20} /> Find a Lawyer <ArrowForwardIcon size={18} />
-            </button>
-          </form>
+          <Suspense fallback={<HeroSearch placeholder="Loading…" />}>
+            <HeroSearchWithOptions />
+          </Suspense>
         </div>
       </div>
 

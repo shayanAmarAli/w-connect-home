@@ -9,22 +9,21 @@ import {
   ExpandMoreIcon,
   GavelIcon,
   GroupsIcon,
+  PersonIcon,
   SearchIcon,
   StarIcon,
+  VerifiedIcon,
   WorkIcon,
 } from "@/components/icons";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { WhyChooseStrip } from "@/components/site/services";
 import { HelpStrip, PageHero, SectionHeading } from "@/components/site/ui";
-import { LAWYERS } from "@/lib/lawyers";
 
 export const metadata = {
   title: "How It Works — WakeelConnect",
   description: "Get legal help in just 3 simple steps: tell us your need, choose and connect with a lawyer, and get legal help.",
 };
-
-const lawyer = LAWYERS[0];
 
 const STEPS = [
   {
@@ -48,18 +47,22 @@ const STEPS = [
     title: "Choose & Connect",
     text: "Select your preferred lawyer or get expert support.",
     icon: <GroupsIcon size={34} />,
+    // Illustration of a lawyer card (no particular lawyer); the button opens the real directory.
     art: (
       <div className="flex w-full items-center gap-3 rounded-2xl border border-line bg-white p-3 text-left shadow-soft">
-        <Image src={lawyer.photo} alt="" width={160} height={160} sizes="80px" className="size-20 shrink-0 rounded-xl object-cover" />
+        <span aria-hidden className="flex size-20 shrink-0 items-center justify-center rounded-xl bg-mint text-brand">
+          <PersonIcon size={44} />
+        </span>
         <div className="min-w-0">
-          <span className="flex text-gold" role="img" aria-label={`Rated ${lawyer.rating} out of 5`}>
+          <span aria-hidden className="flex text-gold">
             {[0, 1, 2, 3, 4].map((i) => <StarIcon key={i} size={14} />)}
           </span>
-          <p className="mt-1 truncate font-heading text-sm font-bold text-ink">{lawyer.name}</p>
-          <p className="truncate text-xs text-body">{lawyer.area}</p>
-          <Link href={`/lawyers/${lawyer.id}`} className="mt-2 inline-flex items-center gap-1 rounded-full bg-brand px-3 py-1.5 font-heading text-xs font-bold text-white hover:bg-brand-deep">
-            View Profile <ArrowForwardIcon size={14} />
-            <span className="sr-only">of {lawyer.name}</span>
+          <p aria-hidden className="mt-1 flex items-center gap-1 truncate font-heading text-sm font-bold text-ink">
+            Verified Advocate <VerifiedIcon size={14} className="shrink-0 text-brand" />
+          </p>
+          <p aria-hidden className="truncate text-xs text-body">Experience, fees &amp; reviews</p>
+          <Link href="/find-a-lawyer" className="mt-2 inline-flex items-center gap-1 rounded-full bg-brand px-3 py-1.5 font-heading text-xs font-bold text-white hover:bg-brand-deep">
+            Browse Lawyers <ArrowForwardIcon size={14} />
           </Link>
         </div>
       </div>
