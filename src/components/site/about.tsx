@@ -1,5 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Suspense } from "react";
+import { ApiError } from "@/lib/api/http";
+import { getPublicStats } from "@/lib/api/public";
+import type { PublicStats } from "@/lib/api/types";
 import {
   ArrowForwardIcon,
   BalanceIcon,
@@ -104,13 +108,39 @@ export function AboutWhyChoose() {
   );
 }
 
-// Marketing figures from the mockup; replace with approved numbers.
-const STATS = [
-  { value: "50K+", label: "Happy Clients", icon: <GroupsIcon size={30} /> },
-  { value: "1,000+", label: "Verified Lawyers", icon: <BalanceIcon size={30} /> },
-  { value: "4.8/5", label: "Customer Rating", icon: <StarIcon size={30} /> },
-  { value: "100%", label: "Pakistan Coverage", icon: <LocationOnIcon size={30} /> },
-];
+// Live figures from GET /stats. They stream in behind a placeholder; if the API fails they show "—" rather than
+// invented numbers.
+function ImpactFigures({ stats, state }: { stats?: PublicStats; state?: "loading" | "error" }) {
+  const n = (v: number | undefined) => (v === undefined ? (state === "loading" ? "…" : "—") : v.toLocaleString("en-PK"));
+  const figures = [
+    { value: n(stats?.clientsServed), label: "Clients Served", icon: <GroupsIcon size={30} /> },
+    { value: n(stats?.verifiedLawyers), label: "Verified Lawyers", icon: <BalanceIcon size={30} /> },
+    { value: stats ? (stats.averageRating ? `${stats.averageRating.toFixed(1)}/5` : "New") : n(undefined), label: "Customer Rating", icon: <StarIcon size={30} /> },
+    { value: n(stats?.citiesCovered), label: stats?.citiesCovered === 1 ? "City Covered" : "Cities Covered", icon: <LocationOnIcon size={30} /> },
+  ];
+  return (
+    <dl aria-busy={state === "loading"} className="mt-6 grid grid-cols-2 gap-y-6 sm:grid-cols-4">
+      {figures.map((s, i) => (
+        <div key={s.label} className={`flex flex-col items-center px-2 text-center ${i > 0 ? "sm:border-l sm:border-line" : ""}`}>
+          <span className="text-brand">{s.icon}</span>
+          <dt className="order-last text-sm text-body">{s.label}</dt>
+          <dd className={`mt-1 font-heading text-2xl font-extrabold text-brand-deep sm:text-[28px] ${state === "loading" ? "animate-pulse" : ""}`}>{s.value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+async function LiveImpactFigures() {
+  let stats: PublicStats;
+  try {
+    stats = await getPublicStats();
+  } catch (e) {
+    if (!(e instanceof ApiError)) throw e;
+    return <ImpactFigures state="error" />;
+  }
+  return <ImpactFigures stats={stats} />;
+}
 
 export function Impact() {
   return (
@@ -125,15 +155,9 @@ export function Impact() {
               <p className="text-[15px] text-body">Building a more informed and legally secure Pakistan.</p>
             </div>
           </div>
-          <dl className="mt-6 grid grid-cols-2 gap-y-6 sm:grid-cols-4">
-            {STATS.map((s, i) => (
-              <div key={s.label} className={`flex flex-col items-center px-2 text-center ${i > 0 ? "sm:border-l sm:border-line" : ""}`}>
-                <span className="text-brand">{s.icon}</span>
-                <dt className="order-last text-sm text-body">{s.label}</dt>
-                <dd className="mt-1 font-heading text-2xl font-extrabold text-brand-deep sm:text-[28px]">{s.value}</dd>
-              </div>
-            ))}
-          </dl>
+          <Suspense fallback={<ImpactFigures state="loading" />}>
+            <LiveImpactFigures />
+          </Suspense>
         </div>
         <p className="relative -rotate-3 text-center font-heading text-2xl font-bold text-brand-deep italic xl:mb-14">Together for a Fairer Pakistan</p>
       </div>
