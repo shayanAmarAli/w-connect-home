@@ -1,21 +1,19 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Suspense } from "react";
 import { ArrowForwardIcon, BoltIcon, GroupsIcon, ScheduleIcon, SearchIcon, StarIcon, ThumbUpIcon, VerifiedUserIcon } from "@/components/icons";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { BriefForm } from "@/components/site/post-a-brief";
+import { BriefForm, BriefFormMessage } from "@/components/site/post-a-brief";
 import { TrustStrip } from "@/components/site/services";
 import { PageHero } from "@/components/site/ui";
-import { LAWYERS } from "@/lib/lawyers";
-import { SERVICES } from "@/lib/services";
+import { getLookups } from "@/lib/api/public";
+import { getCurrentUser } from "@/lib/session";
 
 export const metadata = {
   title: "Post a Legal Brief — WakeelConnect",
   description: "Tell us about your legal issue and let us find the best lawyer for you.",
 };
-
-const CATEGORIES = SERVICES.filter((s) => s.inCatalogue).map((s) => s.title);
-const CITIES = [...new Set(LAWYERS.map((l) => l.city))];
 
 const BENEFITS = [
   { title: "Find the Right Lawyer", text: "Get connected with verified advocates who can help.", icon: <SearchIcon size={30} /> },
@@ -24,7 +22,8 @@ const BENEFITS = [
   { title: "100% Secure", text: "Your information is kept private and safe.", icon: <VerifiedUserIcon size={30} /> },
 ];
 
-// Screen 04.
+// Screen 04. The form needs the API's categories and cities and the session (posting requires login), so it streams in
+// behind <Suspense>; the rest of the page is static.
 export default function PostABriefPage() {
   return (
     <>
@@ -42,7 +41,9 @@ export default function PostABriefPage() {
 
         <div className="mx-auto grid max-w-[1160px] items-start gap-6 px-5 pt-4 pb-12 lg:grid-cols-[1fr_340px]">
           <div className="min-w-0">
-            <BriefForm categories={CATEGORIES} cities={CITIES} />
+            <Suspense fallback={<BriefFormMessage title="Loading the form…" />}>
+              <Brief />
+            </Suspense>
           </div>
 
           <aside className="flex flex-col gap-6">
@@ -79,4 +80,15 @@ export default function PostABriefPage() {
       <SiteFooter />
     </>
   );
+}
+
+async function Brief() {
+  let data;
+  try {
+    data = await Promise.all([getLookups(), getCurrentUser()]);
+  } catch {
+    return <BriefFormMessage title="We couldn't load the form" text="Please refresh the page in a moment." />;
+  }
+  const [lookups, user] = data;
+  return <BriefForm categories={lookups.specializations.map((s) => s.name)} cities={lookups.cities.map((c) => c.name)} signedIn={!!user} />;
 }
