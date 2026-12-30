@@ -1,9 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ExpandMoreIcon, HomeIcon, LanguageIcon, SendIcon } from "./icons";
+import { Suspense } from "react";
+import { getCurrentUser } from "@/lib/session";
+import { ExpandMoreIcon, HomeIcon, LanguageIcon, LogoutIcon, SendIcon } from "./icons";
+import { logOut } from "./site/auth/actions";
+import { PersonPhoto } from "./site/person-photo";
 
-// Header from the mockup: logo (from the Wakeel Connect site) | nav with the current section underlined | language, Login,
-// Post a Brief.
+// Header from the mockup: logo (from the Wakeel Connect site) | nav with the current section underlined | language, Login
+// (or the signed-in user), Post a Brief. Only the account parts read the session; they stream in behind <Suspense> with
+// the Login link as fallback, so the rest of the header stays in the static shell.
 const NAV = [
   { key: "find-a-lawyer", label: "Find a Lawyer", href: "/find-a-lawyer", menu: true },
   { key: "services", label: "Our Services", href: "/services", menu: true },
@@ -66,9 +71,9 @@ export function SiteHeader({ active = "home" }: { active?: NavKey }) {
               </li>
             </ul>
           </details>
-          <Link href="/login" className="hidden rounded-full border-[1.5px] border-brand px-5 py-2 font-heading text-sm font-semibold whitespace-nowrap text-brand hover:bg-mint sm:inline-flex">
-            Login
-          </Link>
+          <Suspense fallback={<LoginLink />}>
+            <Account />
+          </Suspense>
           {/* Under 400px the logo, this button and the menu don't fit side by side, so the label becomes screen-reader only
               and the button shows just its icon. */}
           <Link href="/post-a-brief" className="inline-flex items-center gap-2 rounded-full bg-brand px-3 py-2 font-heading text-sm font-bold whitespace-nowrap text-white shadow-soft hover:bg-brand-deep min-[400px]:px-4 sm:px-5">
@@ -95,11 +100,69 @@ export function SiteHeader({ active = "home" }: { active?: NavKey }) {
                   {item.label}
                 </Link>
               ))}
-              <Link href="/login" className="rounded-xl px-4 py-2.5 text-sm font-medium text-ink hover:bg-mint sm:hidden">Login</Link>
+              <Suspense fallback={<MobileLoginLink />}>
+                <MobileAccount />
+              </Suspense>
             </nav>
           </details>
         </div>
       </div>
     </header>
+  );
+}
+
+const LoginLink = () => (
+  <Link href="/login" className="hidden rounded-full border-[1.5px] border-brand px-5 py-2 font-heading text-sm font-semibold whitespace-nowrap text-brand hover:bg-mint sm:inline-flex">
+    Login
+  </Link>
+);
+
+const MobileLoginLink = () => <Link href="/login" className="rounded-xl px-4 py-2.5 text-sm font-medium text-ink hover:bg-mint sm:hidden">Login</Link>;
+
+// shortcut: a backend failure shows the Login link instead of breaking every page's header; the gated pages and Server
+// Actions still check the session themselves.
+const signedInUser = () => getCurrentUser().catch(() => null);
+
+async function Account() {
+  const user = await signedInUser();
+  if (!user) return <LoginLink />;
+  const name = user.name || user.email || "Your account";
+  return (
+    <details className="group relative hidden sm:block">
+      <summary className="flex cursor-pointer list-none items-center gap-2 rounded-full border border-line py-1 pr-2.5 pl-1 text-sm font-semibold text-ink hover:bg-mint [&::-webkit-details-marker]:hidden">
+        <PersonPhoto name={name} photoUrl={user.photoUrl} px={30} className="size-[30px] rounded-full" />
+        <span className="max-w-[140px] truncate">{name}</span>
+        <ExpandMoreIcon size={16} />
+      </summary>
+      <div className="absolute top-full right-0 mt-2 w-60 rounded-xl border border-line bg-white p-2 text-sm shadow-card">
+        <p className="truncate px-3 pt-1.5 pb-2 text-body">
+          Signed in as <span className="font-semibold text-ink">{user.email ?? name}</span>
+        </p>
+        <form action={logOut}>
+          <button type="submit" className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left font-semibold text-ink hover:bg-mint">
+            <LogoutIcon size={18} /> Log out
+          </button>
+        </form>
+      </div>
+    </details>
+  );
+}
+
+async function MobileAccount() {
+  const user = await signedInUser();
+  if (!user) return <MobileLoginLink />;
+  const name = user.name || user.email || "Your account";
+  return (
+    <div className="mt-1 border-t border-line pt-2 sm:hidden">
+      <p className="flex items-center gap-2.5 px-4 py-2 text-sm font-semibold text-ink">
+        <PersonPhoto name={name} photoUrl={user.photoUrl} px={28} className="size-7 rounded-full" />
+        <span className="truncate">{name}</span>
+      </p>
+      <form action={logOut}>
+        <button type="submit" className="flex w-full items-center gap-2 rounded-xl px-4 py-2.5 text-left text-sm font-medium text-ink hover:bg-mint">
+          <LogoutIcon size={18} /> Log out
+        </button>
+      </form>
+    </div>
   );
 }

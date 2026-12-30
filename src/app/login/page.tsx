@@ -1,8 +1,9 @@
 import Image from "next/image";
+import { Suspense } from "react";
 import { BalanceIcon, BoltIcon, VerifiedUserIcon } from "@/components/icons";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { LoginCard } from "@/components/site/login";
+import { LoginCard, LoginCardFromParams } from "@/components/site/login";
 
 export const metadata = {
   title: "Login — WakeelConnect",
@@ -15,7 +16,7 @@ const FEATURES = [
   { title: "Your Privacy Matters", text: "Your data is always secure with us.", icon: <VerifiedUserIcon size={28} /> },
 ];
 
-// Screen 11.
+// Screen 11. ?next= (a same-site path) is where the user returns after logging in.
 export default function LoginPage() {
   return (
     <>
@@ -55,7 +56,9 @@ export default function LoginPage() {
               <Image src="/images/heroes/login.webp" alt="" fill sizes="100vw" className="object-cover" />
             </div>
           </section>
-          <LoginCard />
+          <Suspense fallback={<LoginCard />}>
+            <LoginCardFromParams />
+          </Suspense>
         </div>
       </main>
       <SiteFooter />
