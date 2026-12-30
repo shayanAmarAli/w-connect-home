@@ -7,22 +7,37 @@ screens 01–11 in `website-dashboard-design/` (see `docs/` there, including the
 | Page | Route |
 |---|---|
 | Home | `/` |
-| Find a Lawyer (01) | `/find-a-lawyer` (accepts `?q=&city=` from the homepage search) |
-| Lawyer Profile (02) | `/lawyers/[id]` |
-| Book a Consultation (03) | `/book-consultation` (accepts `?lawyer=&date=&time=&type=`) |
+| Find a Lawyer (01) | `/find-a-lawyer` (filters live in the URL: `?specialization=&city=&court=&fee=&minYears=&language=&minRating=&sort=&page=`) |
+| Lawyer Profile (02) | `/lawyers/[id]` (the lawyer's UUID; legacy slugs also work) |
+| Book a Consultation (03) | `/book-consultation?lawyer=<id>` (optional `&date=&slot=&mode=` prefill) |
 | Post a Legal Brief (04) | `/post-a-brief` |
 | Our Services (05), Service detail (06) | `/services`, `/services/[slug]` |
 | How It Works (07) | `/how-it-works` |
 | About (08) | `/about` |
 | Blogs (09), Article (10) | `/blogs`, `/blogs/[slug]` |
-| Login (11) | `/login` (Sign Up and Forgot Password are not built yet) |
+| Login (11) | `/login` (one form for log in and sign up; forgot password) |
+| Reset password, verify email | `/reset-password?token=`, `/verify-email?token=` (links from the backend's emails) |
 
-Shared data: `src/lib/lawyers.ts`, `services.ts`, `articles.ts`. Shared page parts: `src/components/site/ui.tsx`.
+## Backend
 
-**Not built or not wired yet:**
-- **No backend:** sign-in, booking, brief submission, orders and the newsletter render as designed but don't submit.
-  Each is marked with a `// shortcut:` comment, and none fakes a success state.
-- **Not designed:** Sign Up, Forgot Password and `/contact`.
+All data comes from the WakeelConnect API (`wakeel-connect-backend`, REST under `/api/v1`). Set `WAKEEL_API_URL` to
+its base URL; it defaults to `http://localhost:8080/api/v1`. The browser never calls the API directly (it has no CORS
+policy): pages fetch in Server Components behind `<Suspense>`, and writes go through Server Actions.
+
+- `src/lib/api/http.ts` client (10 s deadline, problem-detail errors) · `types.ts` response shapes · `public.ts` reads.
+- `src/lib/session.ts` keeps the login tokens in httpOnly cookies (`wc_at` 15 min, `wc_rt` 30 days, or the browser
+  session without Remember Me) and refreshes them.
+- Wired: lawyer search, profiles and reviews, booking slots, booking + wallet payment (with polling), Post a Brief,
+  service catalogue and guest orders, blog, login / sign up / reset / verify, header sign-in state.
+- Run the backend locally with `./mvnw spring-boot:run` in `wakeel-connect-backend` (Docker starts Postgres + MinIO;
+  demo data is seeded; demo client `sara@demo.wakeelconnect.com`, password `wakeel123`).
+
+Shared page parts: `src/components/site/ui.tsx`; lawyer, service, blog, auth and booking pieces live in subfolders of
+`src/components/site/`.
+
+**Not wired yet:**
+- **No API for:** the contact form (`/contact` isn't designed either), the newsletter, the homepage testimonials and
+  stats, and Google/Microsoft sign-in (shown as "Coming soon").
 - **Images:** generated with Gemini. Hero photos are in `public/images/heroes/`, article thumbnails in
   `public/images/articles/`, the robot mascot in `public/images/mascot/`, plus `faisal-mosque.webp`. Find a Lawyer,
   Booking and Services reuse the homepage courthouse photos. Official partner logos (JazzCash, Easypaisa, Visa,
@@ -43,10 +58,9 @@ src/app/layout.tsx              fonts (Inter + Manrope), metadata
 src/app/page.tsx                homepage, sections in mockup order
 src/app/globals.css             colour tokens and shadows
 src/components/site-header.tsx  logo, nav, language, Login, Post a Brief, phone menu
-src/components/hero.tsx         headline, intro, search (with city-select.tsx)
+src/components/hero.tsx         headline, intro, search (specialization + city from the API)
 src/components/sections.tsx     categories, how it works, advocates, why choose, verification,
                                 testimonials + FAQ, call-to-action banner
-src/components/advocate-carousel.tsx  scroll-snap carousel with arrows and dots
 src/components/site-footer.tsx  footer
 src/components/icons.tsx        inline SVG icons
 public/images/                  logos and photos
