@@ -21,12 +21,12 @@ export const FEE_BANDS = [
 
 export const EXPERIENCE = [5, 10, 15, 20];
 export const RATINGS = [4.5, 4];
-// The API has no languages lookup; these are the languages clients search in.
-export const LANGUAGES = ["English", "Urdu", "Punjabi", "Sindhi", "Pashto", "Saraiki", "Balochi"];
 
 export const PAGE_SIZE = 10;
 
 export type Search = {
+  /** Free text: the API matches it against names, bios and specializations. */
+  q?: string;
   specialization?: string;
   city?: string;
   court: string[];
@@ -57,6 +57,7 @@ export function parseSearch(p: RawParams): Search {
   const page = Number(first(p.page));
   const court = (Array.isArray(p.court) ? p.court : p.court ? [p.court] : []).map((c) => c.trim()).filter((c) => c && c.length <= 100);
   return {
+    q: text(p.q),
     specialization: text(p.specialization),
     city: text(p.city),
     court: [...new Set(court)].slice(0, 20),
@@ -72,6 +73,7 @@ export function parseSearch(p: RawParams): Search {
 export function toApiFilters(s: Search): LawyerFilters {
   const band = FEE_BANDS.find((b) => b.value === s.fee);
   return {
+    q: s.q,
     specialization: s.specialization,
     city: s.city,
     court: s.court,
@@ -89,6 +91,7 @@ export function toApiFilters(s: Search): LawyerFilters {
 /** The search as query pairs, defaults left out. */
 export function searchEntries(s: Search): [string, string][] {
   const entries: [string, string | number | undefined][] = [
+    ["q", s.q],
     ["specialization", s.specialization],
     ["city", s.city],
     ...s.court.map((c): [string, string] => ["court", c]),

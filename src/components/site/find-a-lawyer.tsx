@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { getLookups, getOfferedSpecializations, searchLawyers } from "@/lib/api/public";
+import { getLookups, getOfferedLanguages, getOfferedSpecializations, searchLawyers } from "@/lib/api/public";
 import type { LawyerDirectoryPage } from "@/lib/api/types";
 import { cn } from "@/lib/cn";
-import { EXPERIENCE, FEE_BANDS, LANGUAGES, PAGE_SIZE, parseSearch, RATINGS, type RawParams, type Search, searchEntries, searchHref, SORTS, toApiFilters } from "@/lib/lawyer-search";
+import { EXPERIENCE, FEE_BANDS, PAGE_SIZE, parseSearch, RATINGS, type RawParams, type Search, searchEntries, searchHref, SORTS, toApiFilters } from "@/lib/lawyer-search";
 import {
   AccountBalanceIcon,
   ArrowForwardIcon,
@@ -55,10 +55,11 @@ export async function FindALawyer({ searchParams }: { searchParams: Promise<RawP
   const search = parseSearch(await searchParams);
   const here = searchHref(search, { page: search.page });
 
-  let specializations: string[], cities: string[], courts: string[];
+  let specializations: string[], cities: string[], courts: string[], languages: string[];
   try {
-    const [offered, lookups] = await Promise.all([getOfferedSpecializations(), getLookups()]);
+    const [offered, lookups, spoken] = await Promise.all([getOfferedSpecializations(), getLookups(), getOfferedLanguages()]);
     specializations = offered;
+    languages = spoken;
     cities = lookups.cities.map((c) => c.name);
     courts = lookups.courts.toSorted((a, b) => a.sortOrder - b.sortOrder).map((c) => c.name);
   } catch (e) {
@@ -168,7 +169,7 @@ export async function FindALawyer({ searchParams }: { searchParams: Promise<RawP
                 <Radios name="minRating" value={search.minRating} options={RATINGS.map((r) => [String(r), `${r}+ stars`])} anyLabel="Any rating" />
               </Group>
               <Group title="Language" icon={<LanguageIcon size={20} />}>
-                <PanelSelect name="language" label="Language" placeholder="Any language" options={LANGUAGES} value={search.language} />
+                <PanelSelect name="language" label="Language" placeholder="Any language" options={languages} value={search.language} />
               </Group>
             </div>
             <HiddenFields entries={values.filter(([k]) => k === "sort")} />
@@ -233,6 +234,14 @@ async function Results({ search, here, values, active }: { search: Search; here:
       }
       sort={sortForm}
     >
+      {search.q && (
+        <p className="mt-2 text-sm text-body">
+          Results for <span className="font-semibold text-ink">“{search.q}”</span> in names, practice areas and profiles ·{" "}
+          <Link href={searchHref(search, { q: undefined })} className="font-semibold text-brand hover:underline">
+            Clear search
+          </Link>
+        </p>
+      )}
       {found.items.length ? (
         <>
           <ul className="mt-5 flex flex-col gap-4">
