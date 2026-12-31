@@ -56,8 +56,12 @@ async function Booking({ searchParams }: { searchParams: PageProps<"/book-consul
   let days: SlotDay[] = [];
   let user: User | null = null;
   try {
-    lawyer = await getLawyer(ref);
-    if (lawyer) [days, user] = await Promise.all([getSlots(lawyer.id, 14), getCurrentUser()]);
+    // All three at once, so a slow backend costs one wait. The slots fail for an unknown lawyer, which is reported as
+    // "not found" below, so their rejection is only read once the lawyer exists.
+    const slots = getSlots(ref, 14);
+    slots.catch(() => {});
+    [lawyer, user] = await Promise.all([getLawyer(ref), getCurrentUser()]);
+    if (lawyer) days = await slots;
   } catch {
     return <BookingMessage title="We couldn't load this lawyer's availability" text="Please try again in a moment." retryHref={`/book-consultation?lawyer=${encodeURIComponent(ref)}`} />;
   }
