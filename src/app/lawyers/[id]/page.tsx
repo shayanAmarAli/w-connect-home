@@ -129,6 +129,8 @@ async function Profile({ params }: Params) {
   );
 }
 
+const SHOWN_REVIEWS = 6;
+const MAX_REVIEWS = 60;
 const reviewDate = new Intl.DateTimeFormat("en-PK", { timeZone: "Asia/Karachi", day: "numeric", month: "short", year: "numeric" });
 
 function Reviews({ reviews, retryHref }: { reviews: LawyerReview[] | ApiError; retryHref: string }) {
@@ -144,37 +146,51 @@ function Reviews({ reviews, retryHref }: { reviews: LawyerReview[] | ApiError; r
       </div>
     );
   }
+  const review = (r: LawyerReview) => (
+    <li key={r.id} className="flex flex-col gap-4 rounded-2xl border border-line bg-white p-5 shadow-soft">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <span role="img" aria-label={`Rated ${r.overall} out of 5`}>
+          <Stars rating={r.overall} size={16} />
+        </span>
+        {r.matter && <span className={chip}>{r.matter}</span>}
+      </div>
+      {r.comment ? (
+        <blockquote className="flex gap-2.5 text-[15px] leading-6 text-body">
+          <FormatQuoteIcon size={26} className="shrink-0 rotate-180 text-brand" />
+          <p>&ldquo;{r.comment}&rdquo;</p>
+        </blockquote>
+      ) : (
+        <p className="text-sm text-muted">Rated without a comment.</p>
+      )}
+      {r.response && (
+        <div className="rounded-xl bg-band px-4 py-3 text-sm leading-6 text-body">
+          <span className="block font-heading text-xs font-bold text-ink">Lawyer&apos;s response</span>
+          {r.response}
+        </div>
+      )}
+      <p className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3 text-[13px]">
+        <span className="font-heading font-bold text-ink">{r.author}</span>
+        <time dateTime={r.createdAt} className="text-muted">{reviewDate.format(new Date(r.createdAt))}</time>
+      </p>
+    </li>
+  );
+  // The backend returns every review at once (no paging yet): the newest few show, the rest open on demand, and a very
+  // long history stops at MAX_REVIEWS.
+  // shortcut: older reviews beyond MAX_REVIEWS aren't reachable; page GET /lawyers/{id}/reviews when the API supports it.
+  const grid = "grid gap-5 md:grid-cols-2 lg:grid-cols-3";
   return (
-    <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-      {reviews.map((r) => (
-        <li key={r.id} className="flex flex-col gap-4 rounded-2xl border border-line bg-white p-5 shadow-soft">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <span role="img" aria-label={`Rated ${r.overall} out of 5`}>
-              <Stars rating={r.overall} size={16} />
-            </span>
-            {r.matter && <span className={chip}>{r.matter}</span>}
-          </div>
-          {r.comment ? (
-            <blockquote className="flex gap-2.5 text-[15px] leading-6 text-body">
-              <FormatQuoteIcon size={26} className="shrink-0 rotate-180 text-brand" />
-              <p>&ldquo;{r.comment}&rdquo;</p>
-            </blockquote>
-          ) : (
-            <p className="text-sm text-muted">Rated without a comment.</p>
-          )}
-          {r.response && (
-            <div className="rounded-xl bg-band px-4 py-3 text-sm leading-6 text-body">
-              <span className="block font-heading text-xs font-bold text-ink">Lawyer&apos;s response</span>
-              {r.response}
-            </div>
-          )}
-          <p className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3 text-[13px]">
-            <span className="font-heading font-bold text-ink">{r.author}</span>
-            <time dateTime={r.createdAt} className="text-muted">{reviewDate.format(new Date(r.createdAt))}</time>
-          </p>
-        </li>
-      ))}
-    </ul>
+    <>
+      <ul className={grid}>{reviews.slice(0, SHOWN_REVIEWS).map(review)}</ul>
+      {reviews.length > SHOWN_REVIEWS && (
+        <details className="group mt-6">
+          <summary className="mx-auto flex w-fit cursor-pointer list-none items-center gap-1 rounded-full border border-brand px-5 py-2.5 font-heading text-sm font-bold text-brand hover:bg-mint group-open:hidden [&::-webkit-details-marker]:hidden">
+            Show {Math.min(reviews.length, MAX_REVIEWS) - SHOWN_REVIEWS} more reviews
+          </summary>
+          <ul className={grid}>{reviews.slice(SHOWN_REVIEWS, MAX_REVIEWS).map(review)}</ul>
+          {reviews.length > MAX_REVIEWS && <p className="mt-4 text-center text-sm text-muted">Showing the {MAX_REVIEWS} most recent of {reviews.length} reviews.</p>}
+        </details>
+      )}
+    </>
   );
 }
 
