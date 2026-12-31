@@ -78,7 +78,7 @@ export function SiteHeader({ active = "home" }: { active?: NavKey }) {
           {/* Under 400px the logo, this button and the menu don't fit side by side, so the label becomes screen-reader only
               and the button shows just its icon. */}
           <Link href="/post-a-brief" className="inline-flex items-center gap-2 rounded-full bg-brand px-3 py-2 font-heading text-sm font-bold whitespace-nowrap text-white shadow-soft hover:bg-brand-deep min-[400px]:px-4 sm:px-5">
-            <span className="sr-only min-[400px]:not-sr-only">Post a Brief</span> <SendIcon size={18} className="-rotate-[25deg]" />
+            <span className="sr-only min-[400px]:not-sr-only min-[400px]:whitespace-nowrap">Post a Brief</span> <SendIcon size={18} className="-rotate-[25deg]" />
           </Link>
           {/* Below xl the nav doesn't fit, so it moves into this menu (not in the mockup). */}
           <details className="group relative xl:hidden">
@@ -132,7 +132,9 @@ async function Account() {
     <details className="group relative hidden sm:block">
       <summary className="flex cursor-pointer list-none items-center gap-2 rounded-full border border-line py-1 pr-2.5 pl-1 text-sm font-semibold text-ink hover:bg-mint [&::-webkit-details-marker]:hidden">
         <PersonPhoto name={name} photoUrl={user.photoUrl} px={30} className="size-[30px] rounded-full" />
-        <span className="max-w-[140px] truncate">{name}</span>
+        {/* Beside the full nav (xl) there is no room for the name, so it stays for screen readers only; the menu shows the
+            account. */}
+        <span className="max-w-[140px] truncate xl:sr-only">{name}</span>
         <ExpandMoreIcon size={16} />
       </summary>
       <div className="absolute top-full right-0 mt-2 w-60 rounded-xl border border-line bg-white p-2 text-sm shadow-card">
