@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { placeOrder, type OrderState } from "@/app/services/[slug]/actions";
+import { OFFLINE, reach } from "@/lib/reach";
 import { ArrowForwardIcon, CheckCircleIcon, ErrorIcon } from "../../icons";
 
 // The form inside the "Order This Service" card (06). Validation runs in the Server Action; this only shows its result.
@@ -9,7 +10,10 @@ import { ArrowForwardIcon, CheckCircleIcon, ErrorIcon } from "../../icons";
 const INPUT = "mt-1 w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-[15px] text-ink outline-none placeholder:text-muted focus:border-brand aria-invalid:border-red-500";
 
 export function OrderForm({ serviceId }: { serviceId: string }) {
-  const [state, action, pending] = useActionState<OrderState, FormData>(placeOrder, {});
+  const [state, action, pending] = useActionState<OrderState, FormData>(
+    (prev, form) => reach(placeOrder(prev, form), { fields: { name: text(form, "name"), phone: text(form, "phone"), details: text(form, "details") }, error: OFFLINE }),
+    {},
+  );
 
   if (state.placed) {
     return (
@@ -76,6 +80,11 @@ export function OrderForm({ serviceId }: { serviceId: string }) {
     </form>
   );
 }
+
+const text = (form: FormData, key: string) => {
+  const v = form.get(key);
+  return typeof v === "string" ? v : "";
+};
 
 function FieldError({ id, message }: { id: string; message?: string }) {
   return message ? (

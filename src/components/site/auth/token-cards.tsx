@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState, useTransition } from "react";
 import { cn } from "@/lib/cn";
+import { OFFLINE, reach } from "@/lib/reach";
 import { CheckCircleIcon, InfoIcon, LockIcon, VisibilityIcon, VisibilityOffIcon } from "../../icons";
 import { resetPassword, verifyEmail } from "./actions";
 
@@ -54,7 +55,7 @@ export function ResetPasswordCard({ token }: { token: string }) {
     setError(null);
     if (invalid.password || invalid.confirm) return (form.elements.namedItem(invalid.password ? "password" : "confirm") as HTMLInputElement).focus();
     // On success the action logs the user in and redirects home, so only a failure comes back.
-    start(async () => setError((await resetPassword({ token, password, confirm }))?.error ?? null));
+    start(async () => setError((await reach(resetPassword({ token, password, confirm }), { error: OFFLINE }))?.error ?? null));
   };
 
   const input = (name: "password" | "confirm", label: string) => (
@@ -116,7 +117,7 @@ export function VerifyEmailCard({ token }: { token: string }) {
   // A button rather than verifying on page load: mail scanners that open links don't use up the token.
   const verify = () =>
     start(async () => {
-      const res = await verifyEmail(token);
+      const res = await reach(verifyEmail(token), { error: OFFLINE });
       if ("error" in res) setError(res.error);
       else setVerified(true);
     });

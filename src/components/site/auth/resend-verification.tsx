@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import { OFFLINE, reach } from "@/lib/reach";
 import { resendVerification } from "./actions";
 
 // Shown in the account menu while the account's email is unverified: sends a fresh verification link.
@@ -9,7 +10,7 @@ export function ResendVerification({ className = "" }: { className?: string }) {
   const [result, setResult] = useState<{ ok: boolean; text: string } | null>(null);
   const send = () =>
     start(async () => {
-      const res = await resendVerification();
+      const res = await reach(resendVerification(), { error: OFFLINE });
       setResult("sent" in res ? { ok: true, text: "Verification email sent — check your inbox." } : { ok: false, text: res.error });
     });
   return (

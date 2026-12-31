@@ -5,6 +5,7 @@ import { useState, useTransition } from "react";
 import { postBrief } from "@/app/post-a-brief/actions";
 import { BRIEF_LIMITS } from "@/app/post-a-brief/limits";
 import type { ProblemView } from "@/lib/api/types";
+import { OFFLINE, reach } from "@/lib/reach";
 import {
   ArrowBackIcon,
   ArrowForwardIcon,
@@ -87,7 +88,7 @@ export function BriefForm({ categories, cities, signedIn }: { categories: string
     if (!check(0)) return setStep(0);
     if (!check(1)) return setStep(1);
     start(async () => {
-      const res = await postBrief({ title: v.title, specialization: v.category, city: v.city, description: v.description });
+      const res = await reach(postBrief({ title: v.title, specialization: v.category, city: v.city, description: v.description }), { ok: false, error: OFFLINE });
       if (res.ok) return setPosted(res.brief);
       setError(res.error);
       if (res.loginRequired) setLoggedIn(false);

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useRef, useState, useTransition } from "react";
 import { cn } from "@/lib/cn";
+import { OFFLINE, reach } from "@/lib/reach";
 import { logIn, lookupEmail, sendResetLink, signUp } from "./auth/actions";
 import { AccountCircleIcon, ArrowBackIcon, ArrowForwardIcon, InfoIcon, LockIcon, MailIcon, MarkEmailReadIcon, PersonAddIcon, PersonIcon, PublicIcon, VisibilityIcon, VisibilityOffIcon } from "../icons";
 
@@ -47,7 +48,7 @@ export function LoginCard({ next = "/" }: { next?: string }) {
 
   // Sends the reset email; `preReset` marks an account that never had a password.
   const emailReset = async (to: string, preReset: boolean) => {
-    const res = await sendResetLink(to);
+    const res = await reach(sendResetLink(to), { error: OFFLINE });
     if ("error" in res) return setError(res.error);
     setSent({ ...res, preReset });
     setStep("sent");
@@ -62,7 +63,7 @@ export function LoginCard({ next = "/" }: { next?: string }) {
       setErrors({ email: invalid });
       if (invalid) return field.focus();
       start(async () => {
-        const res = await lookupEmail(field.value);
+        const res = await reach(lookupEmail(field.value), { error: OFFLINE });
         if ("error" in res) return setError(res.error);
         setEmail(res.email);
         if (res.state === "needs_reset") return emailReset(res.email, true);
@@ -78,7 +79,7 @@ export function LoginCard({ next = "/" }: { next?: string }) {
       setErrors({ password: password ? undefined : "Enter your password." });
       if (!password) return input("password")?.focus();
       // On success the action redirects, so only a failure comes back.
-      start(async () => setError((await logIn({ email, password, remember, next }))?.error ?? null));
+      start(async () => setError((await reach(logIn({ email, password, remember, next }), { error: OFFLINE }))?.error ?? null));
       return;
     }
     const confirm = input("confirm")?.value ?? "";
@@ -86,7 +87,7 @@ export function LoginCard({ next = "/" }: { next?: string }) {
       password.length < 8 ? { password: "Use at least 8 characters." } : confirm !== password ? { confirm: "The passwords don't match." } : {};
     setErrors(invalid);
     if (invalid.password || invalid.confirm) return input(invalid.password ? "password" : "confirm")?.focus();
-    start(async () => setError((await signUp({ email, password, confirm, remember, next }))?.error ?? null));
+    start(async () => setError((await reach(signUp({ email, password, confirm, remember, next }), { error: OFFLINE }))?.error ?? null));
   };
 
   const field = (invalid?: string) =>

@@ -6,6 +6,7 @@ import { useEffect, useRef, useState, useTransition } from "react";
 import { bookConsultation, pollPayment, retryPayment } from "@/app/book-consultation/actions";
 import type { ConsultationMode, ConsultationView, LawyerView, PaymentMethod, PaymentPoll, SlotDay } from "@/lib/api/types";
 import { cn } from "@/lib/cn";
+import { OFFLINE, reach } from "@/lib/reach";
 import {
   ArrowBackIcon,
   ArrowForwardIcon,
@@ -223,7 +224,10 @@ export function BookingFlow({ lawyer, days, signedIn, initial = {} }: { lawyer: 
     if (walletError) return document.getElementById("wallet")?.focus();
     setError(null);
     start(async () => {
-      const res = await bookConsultation({ lawyerId: lawyer.id, mode, startsAt: picked.startsAt, paymentMethod: payment, walletNumber: wallet.trim() || undefined });
+      const res = await reach(bookConsultation({ lawyerId: lawyer.id, mode, startsAt: picked.startsAt, paymentMethod: payment, walletNumber: wallet.trim() || undefined }), {
+        ok: false,
+        error: OFFLINE,
+      });
       if (res.ok) return setBooking(res.booking);
       setError(res.error);
       if (res.loginRequired) setLoggedIn(false);
@@ -541,7 +545,7 @@ function PaymentStatus({ booking, lawyer, onRebook }: { booking: ConsultationVie
     let alive = true;
     let timer: ReturnType<typeof setTimeout>;
     const tick = async () => {
-      const res = await pollPayment(booking.id);
+      const res = await reach(pollPayment(booking.id), { ok: false, error: OFFLINE, status: 0 });
       if (!alive) return;
       if (res.ok) {
         setPollError(null);
@@ -570,7 +574,7 @@ function PaymentStatus({ booking, lawyer, onRebook }: { booking: ConsultationVie
 
   const retry = () =>
     startRetry(async () => {
-      const res = await retryPayment(booking.id);
+      const res = await reach(retryPayment(booking.id), { ok: false, error: OFFLINE });
       if (res.ok) {
         setPoll(res.poll);
         setPollError(null);
