@@ -87,7 +87,7 @@ async function Brief() {
   try {
     data = await Promise.all([getLookups(), getCurrentUser()]);
   } catch {
-    return <BriefFormMessage title="We couldn't load the form" text="Please refresh the page in a moment." />;
+    return <BriefFormMessage title="We couldn't load the form" text="Please try again in a moment." retryHref="/post-a-brief" />;
   }
   const [lookups, user] = data;
   return <BriefForm categories={lookups.specializations.map((s) => s.name)} cities={lookups.cities.map((c) => c.name)} signedIn={!!user} />;

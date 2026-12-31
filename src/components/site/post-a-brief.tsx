@@ -21,6 +21,7 @@ import {
   LocationOnIcon,
   LockIcon,
   SendIcon,
+  RefreshIcon,
 } from "../icons";
 
 // Post a Legal Brief form (04): three steps with validation on Next, then POST /problems through a Server Action.
@@ -35,7 +36,7 @@ type Field = "title" | "category" | "description" | "city";
 const cardClass = "rounded-3xl border border-line bg-white p-5 shadow-card sm:p-8";
 
 /** Loading and failure states for the form's slot on the page. */
-export function BriefFormMessage({ title, text }: { title: string; text?: string }) {
+export function BriefFormMessage({ title, text, retryHref }: { title: string; text?: string; retryHref?: string }) {
   return (
     <section aria-busy={!text} className={cardClass}>
       <div className="flex gap-3">
@@ -43,6 +44,12 @@ export function BriefFormMessage({ title, text }: { title: string; text?: string
         <div>
           <h2 className="font-heading text-xl font-bold text-navy sm:text-2xl">{title}</h2>
           {text && <p role="alert" className="mt-0.5 text-sm text-body">{text}</p>}
+          {retryHref && (
+            // A plain <a>: a full request, rather than a client navigation that could reuse what failed.
+            <a href={retryHref} className="mt-3 inline-flex items-center gap-2 rounded-full bg-brand px-5 py-2.5 font-heading text-sm font-bold text-white hover:bg-brand-deep">
+              <RefreshIcon size={18} /> Try again
+            </a>
+          )}
         </div>
       </div>
     </section>

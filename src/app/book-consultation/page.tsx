@@ -59,7 +59,7 @@ async function Booking({ searchParams }: { searchParams: PageProps<"/book-consul
     lawyer = await getLawyer(ref);
     if (lawyer) [days, user] = await Promise.all([getSlots(lawyer.id, 14), getCurrentUser()]);
   } catch {
-    return <BookingMessage title="We couldn't load this lawyer's availability" text="Please refresh the page in a moment." />;
+    return <BookingMessage title="We couldn't load this lawyer's availability" text="Please try again in a moment." retryHref={`/book-consultation?lawyer=${encodeURIComponent(ref)}`} />;
   }
   if (!lawyer) return <BookingMessage title="We couldn't find that lawyer" text="They may no longer be taking bookings. Please choose another advocate." findLink />;
 

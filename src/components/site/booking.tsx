@@ -30,6 +30,7 @@ import {
   VerifiedUserIcon,
   VideocamIcon,
   WorkIcon,
+  RefreshIcon,
 } from "../icons";
 import { PersonPhoto } from "./person-photo";
 
@@ -169,16 +170,22 @@ export type BookingLawyer = Pick<LawyerView, "id" | "name" | "initials" | "prima
 export type BookingInitial = { date?: string | null; slot?: string | null; mode?: ConsultationMode | null };
 
 /** Loading, "choose a lawyer" and failure states for the booking area. */
-export function BookingMessage({ title, text, findLink }: { title: string; text?: string; findLink?: boolean }) {
+export function BookingMessage({ title, text, findLink, retryHref }: { title: string; text?: string; findLink?: boolean; retryHref?: string }) {
   return (
     <div className="mx-auto max-w-[1160px] px-5 pb-12">
-      <section aria-busy={!text} className={cn(card, "mx-auto max-w-[640px] text-center")}>
+      <section aria-busy={!text} role={retryHref ? "alert" : undefined} className={cn(card, "mx-auto max-w-[640px] text-center")}>
         <h2 className="font-heading text-xl font-bold text-ink">{title}</h2>
         {text && <p className="mt-2 text-sm text-body">{text}</p>}
         {findLink && (
           <Link href="/find-a-lawyer" className={cn(primaryButton, "mt-5")}>
             Find a Lawyer <ArrowForwardIcon size={20} />
           </Link>
+        )}
+        {retryHref && (
+          // A plain <a>: a full request, rather than a client navigation that could reuse what failed.
+          <a href={retryHref} className={cn(primaryButton, "mt-5")}>
+            <RefreshIcon size={20} /> Try again
+          </a>
         )}
       </section>
     </div>
