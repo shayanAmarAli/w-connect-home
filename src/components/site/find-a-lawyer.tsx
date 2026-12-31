@@ -54,6 +54,12 @@ const option = "flex cursor-pointer items-center gap-2.5 text-sm text-body";
 export async function FindALawyer({ searchParams }: { searchParams: Promise<RawParams> }) {
   const search = parseSearch(await searchParams);
   const here = searchHref(search, { page: search.page });
+  // Started now, alongside the filter options rather than after them, so a slow backend costs one wait, not two. Settled
+  // here so a failure is a value for <Results>, never an unhandled rejection.
+  const results = searchLawyers(toApiFilters(search)).then(
+    (found) => ({ found }),
+    (error: unknown) => ({ error }),
+  );
 
   let specializations: string[], cities: string[], courts: string[], languages: string[];
   try {
@@ -186,26 +192,31 @@ export async function FindALawyer({ searchParams }: { searchParams: Promise<RawP
 
         {/* Keyed on the search, so a new search shows the skeleton rather than the previous results. */}
         <Suspense key={here} fallback={<ResultsSkeleton />}>
-          <Results search={search} here={here} values={values} active={active} />
+          <Results results={results} search={search} here={here} values={values} active={active} />
         </Suspense>
       </div>
     </>
   );
 }
 
-async function Results({ search, here, values, active }: { search: Search; here: string; values: [string, string][]; active: boolean }) {
-  let found: LawyerDirectoryPage;
-  try {
-    found = await searchLawyers(toApiFilters(search));
-  } catch (e) {
+async function Results({ results, search, here, values, active }: {
+  results: Promise<{ found: LawyerDirectoryPage } | { error: unknown }>;
+  search: Search;
+  here: string;
+  values: [string, string][];
+  active: boolean;
+}) {
+  const settled = await results;
+  if ("error" in settled) {
     return (
       <ResultsSection title="Search Results">
         <div className="mt-5">
-          <LoadError title="We couldn't load lawyers" detail={apiErrorDetail(e)} retryHref={here} />
+          <LoadError title="We couldn't load lawyers" detail={apiErrorDetail(settled.error)} retryHref={here} />
         </div>
       </ResultsSection>
     );
   }
+  const { found } = settled;
 
   const pages = Math.ceil(found.total / PAGE_SIZE);
   const sortForm = (
