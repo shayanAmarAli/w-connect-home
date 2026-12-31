@@ -157,13 +157,13 @@ function Reviews({ reviews, retryHref }: { reviews: LawyerReview[] | ApiError; r
       {r.comment ? (
         <blockquote className="flex gap-2.5 text-[15px] leading-6 text-body">
           <FormatQuoteIcon size={26} className="shrink-0 rotate-180 text-brand" />
-          <p>&ldquo;{r.comment}&rdquo;</p>
+          <p className="min-w-0 wrap-anywhere">&ldquo;{r.comment}&rdquo;</p>
         </blockquote>
       ) : (
         <p className="text-sm text-muted">Rated without a comment.</p>
       )}
       {r.response && (
-        <div className="rounded-xl bg-band px-4 py-3 text-sm leading-6 text-body">
+        <div className="rounded-xl bg-band px-4 py-3 text-sm leading-6 wrap-anywhere text-body">
           <span className="block font-heading text-xs font-bold text-ink">Lawyer&apos;s response</span>
           {r.response}
         </div>

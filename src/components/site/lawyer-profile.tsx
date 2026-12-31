@@ -64,7 +64,7 @@ export function ProfileTabs({ lawyer }: { lawyer: LawyerView }) {
     about: (
       <>
         <Card title="About Advocate" icon={<PersonIcon size={24} />}>
-          {lawyer.bio ? <p>{lawyer.bio}</p> : <NotProvided what="A bio is" />}
+          {lawyer.bio ? <p className="wrap-anywhere">{lawyer.bio}</p> : <NotProvided what="A bio is" />}
         </Card>
         <Card title="Areas of Practice" icon={<BalanceIcon size={24} />}>
           <Chips items={lawyer.specializations} />
